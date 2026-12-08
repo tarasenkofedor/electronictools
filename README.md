@@ -7,7 +7,7 @@
 **Small, free tools for your EA games.**<br>
 Starting with the one that gives a game its language back.
 
-[![Download](https://img.shields.io/github/v/release/tarasenkofedor/electronictoolkit?include_prereleases&label=download&color=276AFC)](https://github.com/tarasenkofedor/electronictoolkit/releases)
+[![Download](https://img.shields.io/github/v/release/tarasenkofedor/electronictools?include_prereleases&label=download&color=276AFC)](https://github.com/tarasenkofedor/electronictools/releases)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-35CB90)](LICENSE)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-50368B)
 ![Unofficial fan project](https://img.shields.io/badge/fan%20project-unofficial-B184EE)
@@ -34,7 +34,7 @@ The language tool is the first one. More will follow, and [you can suggest them]
 
 ## Download
 
-1. Get **`ElectronicTools.exe`** from the [releases page](https://github.com/tarasenkofedor/electronictoolkit/releases). There is nothing to install.
+1. Get **`ElectronicTools.exe`** from the [releases page](https://github.com/tarasenkofedor/electronictools/releases). There is nothing to install.
 2. Windows may say **"Windows protected your PC"**, because the program isn't signed. If you got it from this page, click
    **More info → Run anyway**. Please don't turn off your antivirus.
 3. It asks for administrator rights, because the settings it changes belong to Windows. If it isn't your PC, ask the owner.
@@ -103,7 +103,7 @@ The language tool is the first one. More will follow, and [you can suggest them]
 | STAR WARS Battlefront II, 2017 (Russian copy) | Russian to English | 1.0 | ❌ The game refused: this copy doesn't include English |
 
 All of this was tried on one Windows 11 PC. Windows 10 isn't tested yet.
-**Tried another game?** [Tell us how it went](https://github.com/tarasenkofedor/electronictoolkit/issues/new/choose), so this list can grow.
+**Tried another game?** [Tell us how it went](https://github.com/tarasenkofedor/electronictools/issues/new/choose), so this list can grow.
 
 ## What might come next
 
@@ -119,7 +119,7 @@ These are ideas, not promises.
 
 What annoys you in your EA games? Tell us:
 
-- on GitHub: [open an issue](https://github.com/tarasenkofedor/electronictoolkit/issues/new/choose)
+- on GitHub: [open an issue](https://github.com/tarasenkofedor/electronictools/issues/new/choose)
 - on Telegram: [t.me/business_nonstop](https://t.me/business_nonstop)
 
 Want to build something yourself? Read [CONTRIBUTING.md](CONTRIBUTING.md). You may use and change the code as you like.

@@ -2,7 +2,7 @@
 
 You are an LLM agent on **ElectronicTools**: a free, unofficial Windows toolkit for games
 from the EA app. The first tool switches a game's language when the EA app only offers one. More tools follow. The repo is
-called `electronictoolkit`.
+called `electronictools`.
 
 **Stack:** C# 5 and WPF on .NET Framework 4.x, built with the compiler that ships with Windows. No packages, no server.
 

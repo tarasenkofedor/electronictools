@@ -5,7 +5,7 @@ The app shows this file on its "What's new" page. Newest version first.
 ## 2.5 - 8 December 2026
 - The logo on the Welcome page now forms itself like liquid: a line flows into the E.
 - The lists now open exactly under their field.
-- ElectronicTools is open source. Ideas are welcome on GitHub (electronictoolkit).
+- ElectronicTools is open source. Ideas are welcome on GitHub (tarasenkofedor/electronictools).
 
 ## 2.4 - 8 December 2026
 - The Welcome page now shows the logo being made: one line of light that opens into the E.
