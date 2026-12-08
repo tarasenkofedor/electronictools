@@ -176,6 +176,8 @@ update.offline = Brak połączenia z GitHubem
 update.offline.text = Sprawdź internet i spróbuj jeszcze raz. Niektóre sieci blokują GitHuba.
 update.trouble = GitHub ma jakiś problem
 update.trouble.text = Spróbuj jeszcze raz za kilka minut.
+update.missing = Brak pliku aktualizacji
+update.missing.text = GitHub działa, ale nie ma tam naszego pliku. Spróbuj później.
 update.insecure = Brak bezpiecznego połączenia
 update.insecure.text = Sprawdź datę i godzinę na komputerze. Przeszkadzać może też publiczne Wi-Fi, antywirus albo szkolna sieć.
 update.strange = To nie była prawdziwa strona aktualizacji
@@ -197,7 +199,11 @@ install.broken = Pobrany plik był uszkodzony, więc nic się nie zmieniło. Spr
 install.start = Nowa wersja nie działa na tym komputerze, więc nic się nie zmieniło. Nadal masz starą. Może nową zatrzymał antywirus.
 install.blocked = Nie udało się tu podmienić starej wersji, więc nic się nie zmieniło. Nową możesz pobrać z naszej strony.
 link.fail = Strona się nie otworzyła
-link.fail.text = Wpisz ten adres w przeglądarce:\n{0}
+link.fail.text = Wpisz ten adres w przeglądarce:
+# The button next to an address, and the small message after a click
+copy = Kopiuj
+copied = Skopiowano
+copy.fail = Nie udało się. Spróbuj jeszcze raz.
 
 # What's new
 news.mine = Twoja wersja
@@ -222,6 +228,7 @@ faq.7 = Windows ostrzega mnie przed tym programem
 faq.7.text = Program nie ma podpisu cyfrowego, więc Windows nie wie, kto go zrobił. Używaj tylko kopii z oryginalnej strony i nie wyłączaj antywirusa. Jeśli to nie Twój komputer, najpierw zapytaj właściciela.
 
 # What's new, one line per version, points separated by \n
+news.2.7 = „Otwórz GitHub” teraz naprawdę otwiera przeglądarkę.\nPo aktualizacji program sam otwiera się ponownie.\nObok adresów w okienkach jest przycisk kopiowania.\nNaprawiony błąd, przez który program mógł się nie otwierać na starszych wersjach Windows 10.
 news.2.6 = Program mówi w dziesięciu językach. Wybierz swój przy pierwszym uruchomieniu albo później w ustawieniach.\nProgram szuka nowych wersji i umie sam się zaktualizować. Możesz to sprawdzić w każdej chwili na nowej stronie „O programie”.\nNowy slajd na stronie „Na start” pokazuje, gdzie znaleźć projekt na GitHubie.\nPodwójne i szybkie kliknięcia już nie mylą programu.
 news.2.5 = Logo na stronie „Na start” układa się teraz samo, jak płyn: linia przelewa się w literę E.\nListy otwierają się teraz dokładnie pod swoim polem.\nElectronicTools ma otwarty kod. Pomysły możesz podsuwać na GitHubie (tarasenkofedor/electronictools).
 news.2.4 = Strona „Na start” pokazuje teraz, jak powstaje logo: jedna linia światła otwiera się w literę E.

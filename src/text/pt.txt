@@ -176,6 +176,8 @@ update.offline = Sem conexão com o GitHub
 update.offline.text = Confira sua internet e tente de novo. Algumas redes bloqueiam o GitHub.
 update.trouble = O GitHub está com um problema
 update.trouble.text = Tente de novo daqui a alguns minutos.
+update.missing = O arquivo de atualização sumiu
+update.missing.text = O GitHub funciona, mas o nosso arquivo não está lá. Tente mais tarde.
 update.insecure = Sem conexão segura
 update.insecure.text = Veja se a data e a hora do seu PC estão certas. Um Wi-Fi público, um antivírus ou a rede da escola também podem bloquear a conexão.
 update.strange = Essa não era a página de verdade
@@ -197,7 +199,11 @@ install.broken = O arquivo baixado estava danificado, então nada foi alterado. 
 install.start = A versão nova não funciona neste PC, então nada foi alterado. Você ainda tem a antiga. Talvez o seu antivírus tenha bloqueado a nova.
 install.blocked = Não deu para trocar a versão antiga aqui, então nada foi alterado. Você pode baixar a nova na nossa página.
 link.fail = A página não abriu
-link.fail.text = Digite este endereço no seu navegador:\n{0}
+link.fail.text = Digite este endereço no seu navegador:
+# The button next to an address, and the small message after a click
+copy = Copiar
+copied = Copiado
+copy.fail = Não deu certo. Tente de novo.
 
 # What's new
 news.mine = Sua versão
@@ -222,6 +228,7 @@ faq.7 = O Windows mostra um aviso sobre este app
 faq.7.text = Ele não é assinado, então o Windows não sabe quem fez. Use só uma cópia da página original e deixe o antivírus ligado. Se o PC não for seu, pergunte antes ao dono.
 
 # What's new, one line per version, points separated by \n
+news.2.7 = "Abrir o GitHub" agora abre mesmo o navegador.\nDepois de uma atualização, o app abre de novo sozinho.\nUm botão para copiar os endereços que aparecem nos avisos.\nCorrigido um problema que podia impedir o app de abrir em versões mais antigas do Windows 10.
 news.2.6 = O app fala dez idiomas. Escolha o seu na primeira vez que abrir, ou depois em Configurações.\nO app procura versões novas e pode se atualizar sozinho. Confira quando quiser na nova página "Sobre".\nUma nova tela de Boas-vindas mostra onde encontrar o projeto no GitHub.\nCliques duplos e cliques muito rápidos não confundem mais o app.
 news.2.5 = O logo da página de Boas-vindas agora se forma como um líquido: uma linha flui até virar o E.\nAs listas agora abrem bem embaixo do campo delas.\nO ElectronicTools é de código aberto. Suas ideias são bem-vindas no GitHub (tarasenkofedor/electronictools).
 news.2.4 = A página de Boas-vindas agora mostra o logo nascendo: uma linha de luz que se abre e vira o E.

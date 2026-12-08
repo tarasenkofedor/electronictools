@@ -18,6 +18,7 @@ static partial class Tests
 {
     static Window win;
     static string shots;
+    static string Own { get { return typeof(MainWindow).Assembly.GetName().Version.ToString(2); } }
 
     static T Get<T>(string n) where T : class { return (T)win.FindName(n); }
     static bool Seen(string n) { return Get<UIElement>(n).IsVisible; }
@@ -73,8 +74,8 @@ static partial class Tests
 
         // The fake GitHub has nothing newer, until the update tests.
         var old = Compile("return 0;");
-        cfg.Updates = UpdateSettings("window", old, "2.6.0.0");
-        github.Pages["latest/download/update.txt"] = FakeGitHub.Page(Sign("2.6", old));
+        cfg.Updates = UpdateSettings("window", old, Own + ".0.0");
+        github.Pages["latest/download/update.txt"] = FakeGitHub.Page(Sign(Own, old));
         var engine = new Engine(cfg);
         var main = Open(engine);
 
@@ -276,9 +277,9 @@ static partial class Tests
 
         // About, and clicking like mad
         Choose("NavAbout");
-        Check("About knows the result of the search at the start", WaitFor(() => Seen("AboutPage")) && state() == "You have the newest version" && Get<TextBlock>("AboutVersion").Text == "Version 2.6" && github.Count > 0);
+        Check("About knows the result of the search at the start", WaitFor(() => Seen("AboutPage")) && state() == "You have the newest version" && Get<TextBlock>("AboutVersion").Text == "Version " + Own && github.Count > 0);
         Shot("about");
-        answer(s => { Thread.Sleep(500); FakeGitHub.Page(Sign("2.6", old))(s); });
+        answer(s => { Thread.Sleep(500); FakeGitHub.Page(Sign(Own, old))(s); });
         var before = github.Count;
         WaitLong(() => Get<Button>("CheckBtn").IsEnabled);
         for (var i = 0; i < 60; i++) { Click("CheckBtn"); if (i == 30) Wait(100); }
@@ -289,12 +290,21 @@ static partial class Tests
         Wait(300);
         Check("120 clicks are one request", github.Count == before + 1 && !Get<Button>("CheckBtn").IsEnabled);
         for (var i = 0; i < 40; i++) Click("GitHubBtn");
-        Check("40 clicks open one page", opened.SequenceEqual(new[] { UpdateConfig.Project }));
+        Check("40 clicks open one page", WaitFor(() => opened.Count > 0) && opened.SequenceEqual(new[] { UpdateConfig.Project }));
         main.OpenAsUser = delegate { throw new System.ComponentModel.Win32Exception(5); };
         Wait(2100);
         Click("GitHubBtn");
-        Check("shows the address if the browser can't be opened", WaitFor(() => Title == "The page didn't open") && Get<TextBlock>("CardText").Text.EndsWith("\n" + UpdateConfig.Project, StringComparison.Ordinal));
-        Shot("no-browser");
+        Check("shows the address if the browser can't be opened", WaitFor(() => Title == "The page didn't open") && Seen("LinkRow") && "https://" + Get<TextBox>("LinkText").Text == UpdateConfig.Project);
+        var copied = "";   // the tests leave the real clipboard alone
+        main.CopyText = t => copied = t;
+        Click("CopyBtn");
+        Check("the address can be copied, and a small message says so", copied == UpdateConfig.Project && Get<TextBlock>("ToastText").Text == "Copied" && WaitFor(() => Get<Border>("Toast").Opacity > 0.9));
+        Shot("no-browser", 300);
+        for (var i = 0; i < 30; i++) Click("CopyBtn");
+        Check("30 more clicks leave one message, and it goes away", WaitFor(() => Get<Border>("Toast").Opacity > 0.9) && WaitFor(() => Get<Border>("Toast").Opacity == 0));
+        main.CopyText = delegate { throw new System.Runtime.InteropServices.ExternalException(); };
+        Click("CopyBtn");
+        Check("a busy clipboard is explained", Get<TextBlock>("ToastText").Text == "Couldn't copy. Try again.");
         Click("NoBtn");
         WaitFor(() => Title == "");
         main.OpenAsUser = opened.Add;
@@ -312,13 +322,19 @@ static partial class Tests
         };
         says("offline", s => { }, "No connection to GitHub");
         says("trouble", FakeGitHub.Status(503), "GitHub has a problem");
+        says("missing", FakeGitHub.Status(404), "The update file isn't there");
         says("insecure", FakeGitHub.Status(407), "No secure connection");
         says("strange", FakeGitHub.Page("<html>Hotel Wi-Fi</html>"), "That wasn't the real update page");
         Check("a strange answer is never offered", !Seen("UpdateBtn") && !Seen("UpdateDot"));
-        says("found", FakeGitHub.Page(Sign("2.7", exe)), "Version 2.7 is here");
+        says("found", FakeGitHub.Page(Sign("99.1", exe)), "Version 99.1 is here");
         Check("a new version gets a dot and a button, but no pop-up after a click", Seen("UpdateBtn") && Seen("UpdateDot") && Title == "");
 
         // Settings
+        // Links: the real way through the desktop, with a tiny program instead of a browser
+        var place = Directory.CreateDirectory(Path.Combine(tmp, "öffne mich, bitte & jetzt")).FullName;
+        File.WriteAllBytes(Path.Combine(place, "x.exe"), Compile("System.IO.File.WriteAllText(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, \"opened.txt\"), \"yes\"); return 0;"));
+        Desktop.Open(Path.Combine(place, "x.exe"));
+        Check("the desktop opens what we ask for", WaitFor(() => File.Exists(Path.Combine(place, "opened.txt"))));
         Choose("NavSettings");
         Wait(300);
         Check("Settings shows the language and the switch", Seen("SettingsPage") && Get<ComboBox>("AppLangBox").Items.Count == 10 && Get<CheckBox>("AutoCheck").IsChecked == true);
@@ -332,16 +348,16 @@ static partial class Tests
 
         // The offer at the start
         main = Open(engine);
-        Check("the start offers the new version", WaitFor(() => Title == "Version 2.7 is here"));
+        Check("the start offers the new version", WaitFor(() => Title == "Version 99.1 is here"));
         Shot("offer");
         main.CardPause = 100000;
         Click("YesBtn");
         Click("NoBtn");
         Wait(100);
-        Check("a pop-up ignores clicks that came too early", Title == "Version 2.7 is here");
+        Check("a pop-up ignores clicks that came too early", Title == "Version 99.1 is here");
         main.CardPause = 0;
         Click("NoBtn");
-        Check("Later is remembered", WaitFor(() => Title == "") && engine["LaterVersion"] == "2.7" && Seen("UpdateDot"));
+        Check("Later is remembered", WaitFor(() => Title == "") && engine["LaterVersion"] == "99.1" && Seen("UpdateDot"));
         win.Close();
         main = Open(engine);
         Wait(500);
@@ -349,12 +365,12 @@ static partial class Tests
 
         // Installing it
         Func<bool> untouched = () => File.ReadAllBytes(cfg.Updates.Program).SequenceEqual(old) && Directory.GetFileSystemEntries(Path.GetDirectoryName(cfg.Updates.Program)).Length == 1;
-        Action<Action<Stream>> file = page => github.Pages["download/v2.7/ElectronicTools.exe"] = page;
+        Action<Action<Stream>> file = page => github.Pages["download/v99.1/ElectronicTools.exe"] = page;
         Choose("NavAbout");
         file(s => Thread.Sleep(3000));
         before = github.Count;
         for (var i = 0; i < 30; i++) Click("UpdateBtn");
-        Check("30 clicks are one download", WaitFor(() => Title == "Updating to version 2.7" && github.Count > before) && github.Count == before + 1);
+        Check("30 clicks are one download", WaitFor(() => Title == "Updating to version 99.1" && github.Count > before) && github.Count == before + 1);
         Shot("update-progress", 300);
         Click("NoBtn");
         Check("it can be cancelled", WaitFor(() => Title == "") && untouched());
@@ -367,18 +383,30 @@ static partial class Tests
         Check("trying again can fail again", WaitFor(() => github.Count == before + 3) && WaitFor(() => Title == "The update didn't work" && Get<TextBlock>("CardText").Text == Words.Get("update.trouble.text")) && untouched());
         Click("NoBtn");
         WaitFor(() => Title == "");
-        answer(FakeGitHub.Page(Sign("2.7", bad)));
+        answer(FakeGitHub.Page(Sign("99.1", bad)));
         main.CheckPause = TimeSpan.FromMilliseconds(50);
         WaitLong(() => Get<Button>("CheckBtn").IsEnabled);
         Click("CheckBtn");
-        WaitFor(() => state() == "Version 2.7 is here" && Seen("UpdateBtn"));
+        WaitFor(() => state() == "Version 99.1 is here" && Seen("UpdateBtn"));
         file(FakeGitHub.Page(bad));
         opened.Clear();
         Click("UpdateBtn");
         Check("a version that doesn't run here isn't installed", WaitFor(() => Title == "The update didn't work") && untouched() && Get<TextBlock>("CardText").Text == Words.Get("install.start"));
         Click("YesBtn");
-        Check("and the page is offered instead", WaitFor(() => Title == "") && opened.SequenceEqual(new[] { UpdateConfig.Project + "/releases/latest" }));
-        answer(FakeGitHub.Page(Sign("2.7", exe)));
+        Check("and the page is offered instead", WaitFor(() => Title == "" && opened.Count > 0) && opened.SequenceEqual(new[] { UpdateConfig.Project + "/releases/latest" }));
+        main.OpenAsUser = delegate { throw new InvalidOperationException(); };
+        Click("UpdateBtn");
+        WaitFor(() => Title == "The update didn't work");
+        Click("YesBtn");
+        WaitFor(() => Title == "The page didn't open");
+        Wait(400);
+        Check("a pop-up right after another one is really visible", Title == "The page didn't open" && Get<UIElement>("Overlay").Opacity > 0.95 && !Get<UIElement>("Body").IsHitTestVisible);
+        Click("NoBtn");
+        Wait(1);
+        Click("CopyBtn");
+        Check("a click on a closing pop-up does nothing", WaitFor(() => Title == ""));
+        main.OpenAsUser = opened.Add;
+        answer(FakeGitHub.Page(Sign("99.1", exe)));
         WaitLong(() => Get<Button>("CheckBtn").IsEnabled);
         Click("CheckBtn");
         Wait(1000);
@@ -386,16 +414,16 @@ static partial class Tests
         file(FakeGitHub.Page(exe));
         opened.Clear();
         Click("UpdateBtn");
-        Check("the update works", WaitFor(() => Title == "Version 2.7 is installed") && File.ReadAllBytes(cfg.Updates.Program).SequenceEqual(exe));
+        Check("the update works", WaitFor(() => Title == "Version 99.1 is installed") && File.ReadAllBytes(cfg.Updates.Program).SequenceEqual(exe));
         Shot("update-done");
-        Check("About knows it too", state() == "Version 2.7 is installed" && !Get<Button>("CheckBtn").IsEnabled && !Seen("UpdateBtn"));
-        Check("then the app closes and opens again by itself", WaitFor(() => !win.IsVisible) && opened.SequenceEqual(new[] { cfg.Updates.Program }) && engine["UpdatedTo"] == "2.7");
+        Check("About knows it too", state() == "Version 99.1 is installed" && !Get<Button>("CheckBtn").IsEnabled && !Seen("UpdateBtn"));
+        Check("then the app closes and opens again by itself", WaitFor(() => !win.IsVisible) && opened.SequenceEqual(new[] { cfg.Updates.Program }) && engine["UpdatedTo"] == "99.1");
 
         // The first start of the new version
-        answer(FakeGitHub.Page(Sign("2.6", old)));
-        engine["UpdatedTo"] = "2.6";
+        answer(FakeGitHub.Page(Sign(Own, old)));
+        engine["UpdatedTo"] = Own;
         Open(engine);
-        Check("the new version says hello, and cleans up", WaitFor(() => Title == "You now have version 2.6") && WaitFor(() => Directory.GetFileSystemEntries(Path.GetDirectoryName(cfg.Updates.Program)).Length == 1));
+        Check("the new version says hello, and cleans up", WaitFor(() => Title == "You now have version " + Own) && WaitFor(() => Directory.GetFileSystemEntries(Path.GetDirectoryName(cfg.Updates.Program)).Length == 1));
         Shot("updated");
         Click("YesBtn");
         Check("and shows what's new", WaitFor(() => Seen("NewsPage")) && engine["UpdatedTo"] == "");

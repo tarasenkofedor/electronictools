@@ -176,6 +176,8 @@ update.offline = Keine Verbindung zu GitHub
 update.offline.text = Prüf deine Internetverbindung und versuch es noch mal. Manche Netzwerke blockieren GitHub.
 update.trouble = GitHub hat ein Problem
 update.trouble.text = Versuch es in ein paar Minuten noch mal.
+update.missing = Die Update-Datei fehlt
+update.missing.text = GitHub funktioniert, aber unsere Datei ist nicht da. Versuch es später noch mal.
 update.insecure = Keine sichere Verbindung
 update.insecure.text = Prüf Datum und Uhrzeit auf deinem PC. Auch ein öffentliches WLAN, dein Virenschutz oder das Schulnetz kann die Verbindung blockieren.
 update.strange = Das war nicht die echte Update-Seite
@@ -197,7 +199,11 @@ install.broken = Der Download war beschädigt, deshalb wurde nichts geändert. V
 install.start = Die neue Version läuft auf diesem PC nicht, deshalb wurde nichts geändert. Du hast noch die alte. Vielleicht hat dein Virenschutz die neue gestoppt.
 install.blocked = Die alte Version ließ sich hier nicht ersetzen, deshalb wurde nichts geändert. Du kannst die neue von unserer Seite herunterladen.
 link.fail = Die Seite ging nicht auf
-link.fail.text = Gib diese Adresse in deinen Browser ein:\n{0}
+link.fail.text = Gib diese Adresse in deinen Browser ein:
+# The button next to an address, and the small message after a click
+copy = Kopieren
+copied = Kopiert
+copy.fail = Hat nicht geklappt. Versuch es noch mal.
 
 # What's new
 news.mine = Deine Version
@@ -222,6 +228,7 @@ faq.7 = Windows warnt mich vor dieser App
 faq.7.text = Sie ist nicht signiert, deshalb weiß Windows nicht, von wem sie ist. Nimm nur eine Kopie von der Originalseite und lass deinen Virenschutz an. Wenn es nicht dein PC ist, frag zuerst den Besitzer.
 
 # What's new, one line per version, points separated by \n
+news.2.7 = „GitHub öffnen“ öffnet jetzt wirklich deinen Browser.\nNach einem Update öffnet sich die App von selbst wieder.\nNeben Adressen in Pop-ups gibt es einen Knopf zum Kopieren.\nEin Fehler ist behoben, durch den sich die App auf älteren Versionen von Windows 10 vielleicht nicht öffnen ließ.
 news.2.6 = Die App spricht zehn Sprachen. Wähl deine beim ersten Start oder später in den Einstellungen.\nDie App sucht nach neuen Versionen und kann sich selbst updaten. Auf der neuen Seite „Über die App“ kannst du jederzeit nachsehen.\nAuf der Seite „Willkommen“ zeigt ein neues Bild, wo du das Projekt auf GitHub findest.\nDoppelklicks und schnelles Klicken bringen die App nicht mehr durcheinander.
 news.2.5 = Das Logo auf der Seite „Willkommen“ formt sich jetzt wie eine Flüssigkeit: Eine Linie fließt ins E.\nDie Listen öffnen sich jetzt genau unter ihrem Feld.\nElectronicTools ist Open Source. Deine Ideen sind auf GitHub willkommen (tarasenkofedor/electronictools).
 news.2.4 = Auf der Seite „Willkommen“ siehst du jetzt, wie das Logo entsteht: Eine Linie aus Licht öffnet sich zum E.

@@ -7,7 +7,7 @@ $net = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 if (-not (Test-Path "$net\csc.exe")) { $net = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319' }
 $src = "Words.cs", "Engine.cs", "Updater.cs", "Desktop.cs", "Content.cs", "Scenes.cs", "Prism.cs", "MainWindow.cs" | ForEach-Object { "$PSScriptRoot\src\$_" }
 $refs = @("/lib:$net\WPF", '/r:WindowsBase.dll', '/r:PresentationCore.dll', '/r:PresentationFramework.dll', '/r:System.Xaml.dll',
-    '/r:System.ServiceProcess.dll', '/r:System.Xml.dll', '/r:System.Core.dll', '/r:UIAutomationTypes.dll', '/r:UIAutomationProvider.dll')
+    '/r:System.ServiceProcess.dll', '/r:System.Xml.dll', '/r:System.Core.dll', '/r:Microsoft.CSharp.dll', '/r:UIAutomationTypes.dll', '/r:UIAutomationProvider.dll')
 $xaml = "/resource:$PSScriptRoot\src\Window.xaml,Window.xaml", "/resource:$PSScriptRoot\src\Scenes.xaml,Scenes.xaml", "/resource:$PSScriptRoot\CHANGELOG.md,CHANGELOG.md"
 $xaml += Get-ChildItem "$PSScriptRoot\src\text\*.txt" | ForEach-Object { "/resource:$($_.FullName),text/$($_.Name)" }
 

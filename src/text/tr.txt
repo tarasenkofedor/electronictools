@@ -176,6 +176,8 @@ update.offline = GitHub'a bağlanılamadı
 update.offline.text = İnternet bağlantını kontrol et ve tekrar dene. Bazı ağlar GitHub'ı engeller.
 update.trouble = GitHub'da bir sorun var
 update.trouble.text = Birkaç dakika sonra tekrar dene.
+update.missing = Güncelleme dosyası yok
+update.missing.text = GitHub çalışıyor ama dosyamız orada değil. Daha sonra tekrar dene.
 update.insecure = Güvenli bağlantı yok
 update.insecure.text = PC'nin tarihi ve saati doğru mu, bir bak. Herkese açık Wi-Fi, antivirüs ya da okul ağı da bağlantıyı engelleyebilir.
 update.strange = Bu, gerçek güncelleme sayfası değildi
@@ -197,7 +199,11 @@ install.broken = İndirilen dosya bozuk çıktı, bu yüzden hiçbir şey deği�
 install.start = Yeni sürüm bu PC'de çalışmıyor, bu yüzden hiçbir şey değiştirilmedi. Eski sürüm hâlâ sende. Yenisini antivirüsün durdurmuş olabilir.
 install.blocked = Buradaki eski sürümün yerine yenisi konamadı, bu yüzden hiçbir şey değiştirilmedi. Yeni sürümü sayfamızdan indirebilirsin.
 link.fail = Sayfa açılmadı
-link.fail.text = Bu adresi tarayıcına yaz:\n{0}
+link.fail.text = Bu adresi tarayıcına yaz:
+# The button next to an address, and the small message after a click
+copy = Kopyala
+copied = Kopyalandı
+copy.fail = Olmadı. Tekrar dene.
 
 # What's new
 news.mine = Sendeki sürüm
@@ -222,6 +228,7 @@ faq.7 = Windows bu uygulama için beni uyarıyor
 faq.7.text = Uygulama imzalı değil, bu yüzden Windows onu kimin yaptığını bilemiyor. Uygulamayı sadece orijinal sayfasından indir ve antivirüsünü açık bırak. PC senin değilse önce sahibine sor.
 
 # What's new, one line per version, points separated by \n
+news.2.7 = "GitHub'ı aç" artık gerçekten tarayıcını açıyor.\nGüncellemeden sonra uygulama kendiliğinden yeniden açılıyor.\nPencerelerdeki adreslerin yanında kopyalama düğmesi var.\nUygulamanın eski Windows 10 sürümlerinde açılmasını engelleyebilen bir sorun düzeltildi.
 news.2.6 = Uygulama on dil konuşuyor. Dilini ilk açılışta ya da sonra Ayarlar bölümünde seç.\nUygulama yeni sürümleri arıyor ve kendini güncelleyebiliyor. İstediğin zaman yeni "Hakkında" sayfasından kontrol et.\n"Hoş geldin" sayfasındaki yeni slayt, projeyi GitHub'da nerede bulacağını gösteriyor.\nÇift tıklamak ya da çok hızlı tıklamak artık uygulamayı şaşırtmıyor.
 news.2.5 = "Hoş geldin" sayfasındaki logo artık sıvı gibi oluşuyor: bir çizgi akıp E harfine dönüşüyor.\nListeler artık tam kendi kutularının altında açılıyor.\nElectronicTools açık kaynaklı. Fikirlerini GitHub'da bekliyoruz (tarasenkofedor/electronictools).
 news.2.4 = "Hoş geldin" sayfası artık logonun doğuşunu gösteriyor: tek bir ışık çizgisi açılıp E oluyor.

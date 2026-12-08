@@ -1,6 +1,6 @@
 # PLAN-001 — App languages, Settings, About and updates (2.6)
 
-Status: approved by the reviewer, 9.5 (round 1: 6.5, round 2: 8.6, round 3: 9.3, 9.5 with its two sentences, which are in). Building.
+Status: SHIPPED 2026-12-08 in v2.6 (`45a253c`), links and reopening fixed in 2.7
 Operator on 2026-12-08: the plan has to score at least 9.5, and the updater has to be at least of industry-standard quality. Ten languages and a signing key: agreed.
 Asked by the operator on 2026-12-08: (1) a language picker for the app itself on the first start, with the same flags as the game list, and a
 Settings tab; (2) a Welcome slide that shows the project is open and on GitHub, with a button; (3) About at the bottom of the menu: what the app
@@ -153,3 +153,7 @@ Not possible here: Windows 10, other antivirus programs. The release notes say s
 - Limits that old copies keep forever are wider: 300 MB, one hour in total, 30 s without data. TLS 1.3 is tried if 1.2 fails.
 - "Blocked" is remembered like "Later". A second open copy waits for the first one and notices that the update is done.
 - `release.ps1` works without bridge files, removes its draft after an error, and waits until GitHub serves the new files.
+
+## 8. Changed in 2.7
+- 3.6 didn't work: `CreateProcessWithTokenW` failed on the operator's PC. `Desktop.Open` asks the Windows desktop (`ShellWindows`) to open things instead.
+- After an update the app closes and opens again by itself; "Open again / Later" is gone.

@@ -18,9 +18,9 @@ using System.Threading;
 
 namespace ElectronicTools
 {
-    /// <summary>Offline: no answer. Trouble: GitHub answered with an error. Insecure: no trusted connection. Strange: the answer isn't ours.
+    /// <summary>Offline: no answer. Trouble: GitHub answered with an error. Missing: the file isn't there. Insecure: no trusted connection. Strange: the answer isn't ours.
     /// Broken: a damaged download. Start: the new version doesn't run on this PC. Blocked: the exe can't be replaced where it is.</summary>
-    public enum UpdateProblem { Offline, Trouble, Insecure, Strange, Broken, Start, Blocked }
+    public enum UpdateProblem { Offline, Trouble, Missing, Insecure, Strange, Broken, Start, Blocked }
 
     public sealed class UpdateError : Exception
     {
@@ -185,7 +185,9 @@ namespace ElectronicTools
         static UpdateProblem Explain(WebException e)
         {
             var answer = e.Response as HttpWebResponse;
-            if (answer != null) using (answer) return answer.StatusCode == HttpStatusCode.ProxyAuthenticationRequired ? UpdateProblem.Insecure : UpdateProblem.Trouble;
+            if (answer != null)
+                using (answer)
+                    return answer.StatusCode == HttpStatusCode.ProxyAuthenticationRequired ? UpdateProblem.Insecure : answer.StatusCode == HttpStatusCode.NotFound ? UpdateProblem.Missing : UpdateProblem.Trouble;
             return e.Status == WebExceptionStatus.TrustFailure || e.Status == WebExceptionStatus.SecureChannelFailure ? UpdateProblem.Insecure : UpdateProblem.Offline;
         }
 

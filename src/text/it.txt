@@ -176,6 +176,8 @@ update.offline = Nessuna connessione a GitHub
 update.offline.text = Controlla la connessione a Internet e riprova. Alcune reti bloccano GitHub.
 update.trouble = GitHub ha un problema
 update.trouble.text = Riprova tra qualche minuto.
+update.missing = Manca il file di aggiornamento
+update.missing.text = GitHub funziona, ma il nostro file non c’è. Riprova più tardi.
 update.insecure = Nessuna connessione sicura
 update.insecure.text = Controlla la data e l’ora del tuo PC. Anche un Wi-Fi pubblico, un antivirus o la rete della scuola possono bloccare la connessione.
 update.strange = Non era la vera pagina degli aggiornamenti
@@ -197,7 +199,11 @@ install.broken = Il download era danneggiato, quindi non è stato cambiato nient
 install.start = La nuova versione non funziona su questo PC, quindi non è stato cambiato niente. Hai ancora quella vecchia. Forse il tuo antivirus ha bloccato quella nuova.
 install.blocked = Qui non si può sostituire la vecchia versione, quindi non è stato cambiato niente. Puoi scaricare quella nuova dalla nostra pagina.
 link.fail = La pagina non si è aperta
-link.fail.text = Scrivi questo indirizzo nel browser:\n{0}
+link.fail.text = Scrivi questo indirizzo nel browser:
+# The button next to an address, and the small message after a click
+copy = Copia
+copied = Copiato
+copy.fail = Non ha funzionato. Riprova.
 
 # What's new
 news.mine = La tua versione
@@ -222,6 +228,7 @@ faq.7 = Windows mi dà un avviso su questa app
 faq.7.text = Non è firmata, quindi Windows non sa chi l’ha fatta. Usa solo una copia presa dalla pagina originale, e lascia acceso l’antivirus. Se il PC non è tuo, chiedi prima al proprietario.
 
 # What's new, one line per version, points separated by \n
+news.2.7 = “Apri GitHub” ora apre davvero il browser.\nDopo un aggiornamento l’app si riapre da sola.\nUn pulsante per copiare gli indirizzi che compaiono nelle finestre.\nRisolto un problema che poteva impedire all’app di aprirsi su versioni più vecchie di Windows 10.
 news.2.6 = L’app parla dieci lingue. Scegli la tua al primo avvio, o più tardi nelle Impostazioni.\nL’app cerca le nuove versioni e può aggiornarsi da sola. Puoi controllare quando vuoi nella nuova pagina “Info”.\nUna nuova schermata dell’intro mostra dove trovare il progetto su GitHub.\nI doppi clic e i clic veloci non confondono più l’app.
 news.2.5 = Il logo nella pagina “Intro” ora si forma come un liquido: una linea scorre e diventa la E.\nGli elenchi ora si aprono proprio sotto il loro campo.\nElectronicTools è open source. Le tue idee sono benvenute su GitHub (tarasenkofedor/electronictools).
 news.2.4 = La pagina “Intro” ora mostra come nasce il logo: una linea di luce che si apre e diventa la E.

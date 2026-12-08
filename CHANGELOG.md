@@ -2,6 +2,12 @@
 
 The app shows this file on its "What's new" page. Newest version first.
 
+## 2.7 - 8 December 2026
+- "Open GitHub" now really opens your browser.
+- After an update, the app opens again by itself.
+- A copy button next to addresses in pop-ups.
+- Fixed something that could stop the app from opening on older versions of Windows 10.
+
 ## 2.6 - 8 December 2026
 - The app speaks ten languages. Pick yours on the first start, or later in Settings.
 - The app looks for new versions and can update itself. Check any time on the new About page.

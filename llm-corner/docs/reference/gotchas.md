@@ -15,6 +15,9 @@ Symptom first. Add one when a cause was not obvious.
   Use `design-lab/sheet.ps1`: one fixed profile, one browser at a time, and it stops by itself if the counter rises.
 - **A hairline shows between two shapes that touch.** Antialiasing. Let one lie a little over the other, or draw one outline.
 - **An exe won't let itself be replaced.** Windows keeps the name of a running exe busy until the file has a second name. Make a hard link first, then move the new file over it.
-- **A browser opened by the app runs as administrator.** Everything an elevated app starts is elevated too. Use `Desktop.Open`.
+- **A browser opened by the app runs as administrator.** Everything an elevated app starts is elevated too. Use `Desktop.Open`, which
+  asks the Windows desktop to open it. 2.6 borrowed the desktop's token instead (`CreateProcessWithTokenW`), and that failed on a real PC; tests without admin rights
+  couldn't see it.
 - **Capitals look wrong in Turkish or German.** Use `Words.Culture`; "GitHub" and "ß" need care (`MainWindow.Label`).
+- **The app doesn't start on an older Windows 10.** XAML is loaded at runtime, so a property newer than .NET 4.6.2 (like `AutomationProperties.LiveSetting`) only fails there.
 - **The admin question can't be automated.** Tests and screenshots use `__COMPAT_LAYER=RunAsInvoker`, where changing a language isn't possible.

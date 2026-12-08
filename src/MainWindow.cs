@@ -26,8 +26,8 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("ElectronicTools (unofficial)")]
 [assembly: AssemblyProduct("ElectronicTools")]
 [assembly: AssemblyDescription("Unofficial tools for games installed with the EA app. Not made by EA.")]
-[assembly: AssemblyVersion("2.6.0.0")]
-[assembly: AssemblyFileVersion("2.6.0.0")]
+[assembly: AssemblyVersion("2.7.0.0")]
+[assembly: AssemblyFileVersion("2.7.0.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.6.2")]   // turns on the modern WPF behaviour (screen scaling etc.)
 
 namespace ElectronicTools
@@ -72,7 +72,7 @@ namespace ElectronicTools
         sealed class Card
         {
             public Look Look;
-            public string Title, Text, Yes, No, From, To, Scene;
+            public string Title, Text, Link, Yes, No, From, To, Scene;
             public GameItem Game;
         }
 
@@ -155,6 +155,7 @@ namespace ElectronicTools
             On(Get<Button>("GitHubBtn"), LinkPause, delegate { OpenPage(UpdateConfig.Project); });
             On(checkBtn, 0, delegate { CheckForUpdates(false); });
             On(updateBtn, 0, delegate { if (!active) InstallUpdate(); });
+            On(Get<Button>("CopyBtn"), 0, CopyLink);
             Get<RadioButton>("NavWelcome").Checked += delegate { ShowPage(intro); OpenIntro(false); };
             Get<RadioButton>("NavLanguage").Checked += delegate { ShowPage(languagePage); };
             Get<RadioButton>("NavNews").Checked += delegate { ShowPage(newsPage); MarkNewsSeen(); };
@@ -485,7 +486,7 @@ namespace ElectronicTools
         readonly Button updateBtn, checkBtn;
         readonly DispatcherTimer checkPause = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
         readonly CancellationTokenSource closing = new CancellationTokenSource();
-        public Action<string> OpenAsUser = Desktop.Open;
+        public Action<string> OpenAsUser = Desktop.Open, CopyText = Clipboard.SetText;
         const int ReadPause = 2500;   // milliseconds to read that the app closes and opens again
         Update update;              // a newer version, once we know one
         UpdateProblem? problem;     // why the last search failed
@@ -607,7 +608,7 @@ namespace ElectronicTools
                 // Only problems on this PC lead to the download page. After a strange answer, nobody should be sent anywhere.
                 var byHand = failed == UpdateProblem.Blocked || failed == UpdateProblem.Start;
                 if (byHand) engine["LaterVersion"] = u.Version;   // don't ask again at every start
-                var text = failed == UpdateProblem.Trouble || failed == UpdateProblem.Insecure ? "update." + failed.ToString().ToLowerInvariant() + ".text"
+                var text = failed == UpdateProblem.Trouble || failed == UpdateProblem.Missing || failed == UpdateProblem.Insecure ? "update." + failed.ToString().ToLowerInvariant() + ".text"
                     : "install." + (failed == UpdateProblem.Strange ? UpdateProblem.Broken : failed).ToString().ToLowerInvariant();
                 if (!await Ask(new Card { Look = Look.Error, Title = Words.Get("install.fail"), Text = Words.Get(text), Yes = byHand ? "page" : "again", No = "close" })) break;
                 if (!byHand) continue;
@@ -621,7 +622,7 @@ namespace ElectronicTools
             await Task.Delay(ReadPause);
             if (closing.IsCancellationRequested) return;
             // Not as administrator, so Windows asks for permission as always.
-            if (!Opened(engine.Updates.Program)) await Ask(new Card { Look = Look.Success, Title = Words.Get("update.installed", installed), Text = Words.Get("update.installed.text"), No = "close" });
+            if (!await Opened(engine.Updates.Program, true)) await Ask(new Card { Look = Look.Success, Title = Words.Get("update.installed", installed), Text = Words.Get("update.installed.text"), No = "close" });
             Win.Close();
         }
 
@@ -649,15 +650,39 @@ namespace ElectronicTools
 
         async void OpenPage(string address)
         {
-            if (Opened(address) || active) return;
-            await Ask(new Card { Look = Look.Error, Title = Words.Get("link.fail"), Text = Words.Get("link.fail.text", address), No = "close" });
+            if (await Opened(address, false) || active) return;
+            await Ask(new Card { Look = Look.Error, Title = Words.Get("link.fail"), Text = Words.Get("link.fail.text"), Link = address, No = "close" });
             HideCard();
         }
 
-        bool Opened(string target)
+        /// <param name="slow">What to assume if Windows hasn't answered after five seconds. The window never waits longer, even if Explorer hangs.</param>
+        async Task<bool> Opened(string target, bool slow)
         {
-            try { OpenAsUser(target); return true; }
-            catch (System.ComponentModel.Win32Exception) { return false; }
+            var open = Task.Run(() => OpenAsUser(target));
+            if (await Task.WhenAny(open, Task.Delay(5000)) != open) return slow;
+            return open.Status == TaskStatus.RanToCompletion;   // whatever Windows had against it, the caller shows another way
+        }
+
+        void CopyLink()
+        {
+            if (card == null) return;   // the pop-up is just fading out
+            try
+            {
+                CopyText(card.Link);
+                ShowToast("copied", "#1F8F5F");
+            }
+            catch (System.Runtime.InteropServices.ExternalException) { ShowToast("copy.fail", "#B93A45"); }   // another program is using the clipboard
+        }
+
+        /// <summary>A small message at the bottom that goes away by itself. A new one takes the place of the old one.</summary>
+        void ShowToast(string key, string colour)
+        {
+            var toast = Get<Border>("Toast");
+            Get<TextBlock>("ToastText").Text = Words.Get(key);
+            toast.Background = (Brush)new BrushConverter().ConvertFromInvariantString(colour);
+            var fade = new DoubleAnimationUsingKeyFrames();
+            foreach (var at in new[] { new[] { 0, 0.0 }, new[] { 150, 1.0 }, new[] { 1900, 1.0 }, new[] { 2200, 0.0 } }) fade.KeyFrames.Add(new LinearDoubleKeyFrame(at[1], KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(at[0]))));
+            toast.BeginAnimation(UIElement.OpacityProperty, fade);
         }
 
         // ---------- pop-up card ----------
@@ -683,6 +708,8 @@ namespace ElectronicTools
             cardTitle.Text = c.Title;
             cardTitle.Visibility = Visible(!fresh);
             cardText.Text = c.Text;
+            Get<UIElement>("LinkRow").Visibility = Visible(c.Link != null);
+            Get<TextBox>("LinkText").Text = (c.Link ?? "").Replace("https://", "");
             cardText.TextAlignment = fresh ? TextAlignment.Center : TextAlignment.Left;
 
             Get<UIElement>("GameHead").Visibility = Visible(fresh);
@@ -742,7 +769,12 @@ namespace ElectronicTools
                 Animate(Get<Border>("CardBox").RenderTransform, ScaleTransform.ScaleXProperty, 0.94, 1, 240);
                 Animate(Get<Border>("CardBox").RenderTransform, ScaleTransform.ScaleYProperty, 0.94, 1, 240);
             }
-            else Animate(Get<UIElement>("CardContent"), UIElement.OpacityProperty, 0, 1, 200);
+            else
+            {
+                body.IsHitTestVisible = false;
+                Animate(overlay, UIElement.OpacityProperty, null, 1, 160);   // the last pop-up may still be fading out
+                Animate(Get<UIElement>("CardContent"), UIElement.OpacityProperty, 0, 1, 200);
+            }
             FocusLater(c.Yes != null ? yes : c.No != null ? no : null);
         }
 

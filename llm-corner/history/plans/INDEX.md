@@ -10,6 +10,7 @@ Status legend (in the Outcome column):
 
 | Moved on | File | Outcome |
 |---|---|---|
+| 2026-12-08 | `PLAN-001-languages-settings-updates.md` | SHIPPED 2026-12-08 in v2.6 (`45a253c`), completed by 2.7 |
 
 (Empty until the first PLAN ships. Adding a row here is part of the
 session-close checklist — `../../protocols/lifecycle.md`.)

@@ -133,7 +133,7 @@ static partial class Tests
         Check("an endless answer is refused", check(new string('x', 5000)) == "Strange");
 
         Func<Action<Stream>, string> answer = page => { github.Pages["latest/download/update.txt"] = page; return Fails(delegate { up.Check(CancellationToken.None); }); };
-        Check("an error from GitHub is named", new[] { 403, 404, 429, 500, 503 }.All(c => answer(FakeGitHub.Status(c)) == "Trouble"));
+        Check("an error from GitHub is named", new[] { 403, 429, 500, 503 }.All(c => answer(FakeGitHub.Status(c)) == "Trouble") && answer(FakeGitHub.Status(404)) == "Missing");
         Check("a proxy that wants a sign-in gets none", answer(FakeGitHub.Status(407, "Proxy-Authenticate: NTLM\r\n")) == "Insecure" && !github.LastHeaders.Contains("Proxy-Authorization"));
         github.Pages["real.txt"] = FakeGitHub.Page(real);
         github.Pages["latest/download/update.txt"] = FakeGitHub.Status(302, "Location: " + github.Address + "real.txt\r\n");

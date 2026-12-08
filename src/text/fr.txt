@@ -176,6 +176,8 @@ update.offline = Pas de connexion à GitHub
 update.offline.text = Vérifie ta connexion Internet et réessaie. Certains réseaux bloquent GitHub.
 update.trouble = GitHub a un problème
 update.trouble.text = Réessaie dans quelques minutes.
+update.missing = Le fichier de mise à jour manque
+update.missing.text = GitHub marche, mais notre fichier n’y est pas. Réessaie plus tard.
 update.insecure = Pas de connexion sécurisée
 update.insecure.text = Vérifie la date et l’heure de ton PC. Un Wi-Fi public, un antivirus ou le réseau de l’école peut aussi bloquer la connexion.
 update.strange = Ce n’était pas la vraie page de mise à jour
@@ -197,7 +199,11 @@ install.broken = Le fichier téléchargé était abîmé, donc rien n’a été 
 install.start = La nouvelle version ne marche pas sur ce PC, donc rien n’a été modifié. Tu as toujours l’ancienne. Ton antivirus a peut-être bloqué la nouvelle.
 install.blocked = Impossible de remplacer l’ancienne version ici, donc rien n’a été modifié. Tu peux télécharger la nouvelle sur notre page.
 link.fail = La page ne s’est pas ouverte
-link.fail.text = Tape cette adresse dans ton navigateur :\n{0}
+link.fail.text = Tape cette adresse dans ton navigateur :
+# The button next to an address, and the small message after a click
+copy = Copier
+copied = Copié
+copy.fail = Ça n’a pas marché. Réessaie.
 
 # What's new
 news.mine = Ta version
@@ -222,6 +228,7 @@ faq.7 = Windows affiche un avertissement sur cette appli
 faq.7.text = Elle n’est pas signée, donc Windows ne sait pas qui l’a faite. Utilise seulement une copie qui vient de la page d’origine, et laisse ton antivirus activé. Si ce n’est pas ton PC, demande d’abord à son propriétaire.
 
 # What's new, one line per version, points separated by \n
+news.2.7 = « Ouvrir GitHub » ouvre maintenant vraiment ton navigateur.\nAprès une mise à jour, l’appli se rouvre toute seule.\nUn bouton permet de copier les adresses affichées dans les fenêtres.\nCorrection d’un problème qui pouvait empêcher l’appli de s’ouvrir sur d’anciennes versions de Windows 10.
 news.2.6 = L’appli parle dix langues. Choisis la tienne au premier démarrage, ou plus tard dans les Paramètres.\nL’appli cherche les nouvelles versions et peut se mettre à jour toute seule. Tu peux vérifier quand tu veux sur la nouvelle page « À propos ».\nDans « Bienvenue », une nouvelle image montre où trouver le projet sur GitHub.\nLes doubles-clics et les clics rapides n’embrouillent plus l’appli.
 news.2.5 = Le logo de la page « Bienvenue » se forme maintenant comme un liquide : une ligne coule et devient le E.\nLes listes s’ouvrent maintenant juste sous leur champ.\nElectronicTools est open source. Tes idées sont les bienvenues sur GitHub (tarasenkofedor/electronictools).
 news.2.4 = La page « Bienvenue » montre maintenant la naissance du logo : une ligne de lumière s’ouvre et devient le E.
