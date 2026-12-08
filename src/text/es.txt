@@ -1,0 +1,234 @@
+# Spanish. The other files have the same keys.
+# {0}, {1}: values the app fills in. \n: new line. Text after "max" is the longest length that fits.
+
+# Title bar and menu
+unofficial = No oficial
+minimize = Minimizar
+close.window = Cerrar
+nav.welcome = Bienvenida
+nav.language = Idioma
+nav.news = Novedades
+nav.settings = Ajustes
+nav.about = Acerca de
+
+# Buttons (shown in capitals). max 22
+change = Cambiar idioma
+undo = Deshacer cambio
+undo.short = Deshacer
+rescan = Buscar otra vez
+cancel = Cancelar
+done = Hecho
+again = Reintentar
+close = Cerrar
+back = Atrás
+next = Siguiente
+skip = Saltar
+start = Empezar
+later = Más tarde
+update.now = Actualizar ahora
+check = Buscar ahora
+github = Abrir GitHub
+page = Abrir la página
+see.news = Ver novedades
+
+# Language tool
+tab.switch = Cambiar
+tab.guide = Cómo se usa
+tab.faq = Preguntas
+game = Juego
+language = Idioma
+help = Qué significa cada estado
+nogames = No hay ningún juego
+nogames.text = Instala un juego con la EA app y haz clic en "Buscar otra vez".
+# {0} game, {1} the language's own name, for example "Deutsch"
+is.set = {0} está en {1}
+current = Actual
+info.missing = Este idioma necesita archivos que no están en tu PC ({0}). Esta herramienta no puede descargarlos.
+info.current = Este es el idioma actual. Elige otro para cambiarlo.
+info.maybe = Tu copia del juego tiene que incluir este idioma, y esta herramienta no puede comprobarlo. Si el juego no arranca, haz clic en "Deshacer cambio".
+info.ready = Los archivos de este idioma están en tu PC. Algunos juegos también comprueban si tu copia lo incluye.
+
+# Status of a language: name, explanation, and a count like "2 ready"
+ready = Listo
+ready.text = Los archivos están en tu PC, así que puedes cambiar a este idioma. Aun así, algunos juegos comprueban si tu copia lo incluye.
+ready.count = Listos: {0}
+maybe = Quizá funcione
+maybe.text = Es un juego más nuevo y la herramienta no puede comprobar tu copia. Pruébalo. Si el juego no lo acepta, haz clic en "Deshacer cambio". Aquí seguirás viendo "Quizá funcione" aunque vaya bien.
+maybe.count = Quizá funcionen: {0}
+missing = Falta en tu PC
+missing.text = Faltan los archivos del idioma. Para tenerlos, reinstala el juego en la EA app y elige ese idioma. Si no aparece, tu copia no lo incluye: pregunta al soporte de EA o a la tienda.
+missing.count = Faltan en tu PC: {0}
+
+# EA app status, bottom left. max 20 each
+status.game = Juego abierto
+status.game.text = Ciérralo para seguir
+status.open = EA app abierta
+status.open.text = Sal para continuar
+status.closed = EA app cerrada
+status.closed.text = Ya puedes cambiar
+
+# Changing a language
+ask.change = ¿Cambiar {0} a {1}?
+ask.change.text = Antes, deja que terminen las descargas de la EA app. Tus partidas guardadas y los archivos del juego se quedan como están. Puede que tus otros juegos de EA también vuelvan al idioma guardado en Windows.
+work.change = Cambiando a {0}
+work.text = No cierres esta ventana. Es solo un momento.
+fail.change = No se ha cambiado el idioma
+good.change = {0} ya está en {1}
+good.change.text = Abre la EA app y haz clic en "Jugar".\n\nSi aparece "Descargar", no hagas clic ahí. Si el juego dice que no tienes derecho a usar este idioma, tu copia no lo incluye, y esta herramienta no puede cambiar eso. En los dos casos, sal de la EA app y haz clic aquí en "Deshacer cambio".
+ask.undo = ¿Volver a poner {0} en {1}?
+# {0} date and time
+ask.undo.text = Así deshaces el cambio del {0}. Antes, deja que terminen las descargas de la EA app.
+work.undo = Volviendo a {0}
+fail.undo = No se ha deshecho el cambio
+good.undo = {0} vuelve a estar en {1}
+good.undo.text = Ya puedes abrir la EA app otra vez.
+wait.game = Primero cierra el juego
+wait.game.text = {0} sigue abierto. Guarda la partida y sal del juego. Cuando se cierre, esto seguirá solo.
+wait.ea = Primero sal de la EA app
+wait.ea.text = Abre su menú, arriba a la izquierda, y elige "Salir", abajo del todo. No basta con cerrar la ventana. Cuando se cierre la EA app, esto seguirá solo.
+step.count = {0} de {1}
+step.check = Comprobando que todo esté cerrado
+step.service = Parando el servicio en segundo plano de EA
+step.backup = Guardando una copia de seguridad
+step.write = Guardando el idioma nuevo
+step.restore = Recuperando el idioma de antes
+step.reset = Restableciendo el idioma en la EA app
+
+# Errors
+error.unlisted = Ese idioma no está en la lista de este juego.
+error.same = El juego ya está en ese idioma.
+error.missing = Los archivos de ese idioma no están en tu PC.
+error.nodata = No se ha encontrado la carpeta de datos de la EA app. Abre la EA app una vez, inicia sesión, sal de ella e inténtalo otra vez.
+error.backup = La copia de seguridad no coincide. No se ha cambiado nada.
+error.nothing = No hay nada que deshacer.
+error.damaged = La copia de seguridad está dañada. No se ha cambiado nada.
+error.folder = No es seguro usar la carpeta de las copias de seguridad:\n{0}\nBórrala e inténtalo otra vez.
+error.game = {0} sigue abierto. Primero guarda la partida y sal del juego.
+error.ea = La EA app sigue abierta. No basta con cerrar la ventana.
+error.service = No se ha podido parar el servicio en segundo plano de EA. ¿Tienes instalada la EA app?\n\nNo se ha cambiado nada.
+error.stuck = El servicio en segundo plano de EA no se ha parado. Reinicia tu PC e inténtalo otra vez.\n\nNo se ha cambiado nada.
+error.close = La EA app no se ha cerrado del todo. Reinicia tu PC e inténtalo otra vez.\n\nNo se ha cambiado nada.
+error.crash = Algo ha salido mal: {0}
+
+# The five steps: title and text
+guide.1 = Cierra el juego
+guide.1.text = Primero guarda la partida y luego sal del juego. Si la EA app está descargando algo, deja que termine.
+guide.2 = Sal de la EA app
+guide.2.text = Abre el menú de arriba a la izquierda y elige "Salir", abajo del todo. No basta con cerrar la ventana.
+guide.3 = Mira al lado del reloj
+guide.3.text = Haz clic en la flechita. Si el icono de EA sigue ahí, haz clic derecho en él y elige "Salir".
+guide.4 = Cambia el idioma
+guide.4.text = Abre ElectronicTools. Windows te pedirá permiso: si el PC no es tuyo, pregunta antes a su dueño. Luego elige tu juego y el idioma, y haz clic en "Cambiar idioma".
+guide.5 = Dale a "Jugar" en la EA app
+guide.5.text = Si aparece "Descargar", o el juego dice que no tienes derecho a usar este idioma, no sigas. Sal otra vez de la EA app y haz clic en "Deshacer cambio".
+
+# Words inside the animated pictures. Exit and Play: exactly as the EA app writes them in this language. max 14
+scene.game = Tu juego
+scene.exit = Salir
+# Exit in the menu of the EA icon next to the clock
+scene.exit.clock = Salir
+scene.right = Clic derecho
+scene.play = Jugar
+scene.new = Nueva partida
+scene.continue = Continuar
+scene.settings = Ajustes
+
+# Welcome slides: title (max 34) and text (max 210)
+intro.1 = ¡Hola! Esto es ElectronicTools
+intro.1.text = Herramientas pequeñas y gratuitas para tus juegos de EA. Es un proyecto de fans, no lo ha hecho EA.
+intro.2 = Cambia el idioma de tu juego
+intro.2.text = Elige un juego y un idioma, y la herramienta hace el resto. Está pensada para los juegos que la EA app te da en un solo idioma.
+intro.3 = Lo que no puede hacer
+intro.3.text = No puede descargar un idioma ni añadirlo a tu copia del juego. En cada idioma verás si está listo, pero algunos juegos no lo aceptan ni así.
+intro.4 = Puedes deshacerlo
+intro.4.text = Con "Deshacer cambio" vuelve el idioma de antes. Tus partidas guardadas y los archivos del juego se quedan como están.
+intro.5 = Abierto a todo el mundo
+intro.5.text = El código es abierto: cualquiera puede comprobar qué hace la app, proponer ideas o ayudar a crearla. Tienes el proyecto en GitHub.
+
+# First start: choosing the app's language
+pick = Elige tu idioma
+pick.text = Puedes cambiarlo más tarde en Ajustes.
+
+# Settings
+settings.language = Idioma de la app
+settings.language.text = Solo para ElectronicTools. Tus juegos siguen con el suyo.
+settings.updates = Buscar actualizaciones al abrir la app
+settings.updates.text = La app le pregunta a GitHub cuál es la última versión. No envía nada sobre ti ni sobre tus juegos.
+
+# About
+about.text = Herramientas pequeñas y gratuitas para los juegos de la EA app. La primera le devuelve a un juego su idioma. Habrá más, y si tienes ideas, te esperamos en GitHub.
+about.legal = Proyecto de fans no oficial. Electronic Arts no lo ha creado ni aprobado, y tampoco le da soporte. Gratis y de código abierto (licencia MIT).
+version = Versión {0}
+
+# Looking for updates
+update.never = Aún no hemos buscado
+update.never.text = Haz clic en el botón para buscar una versión nueva.
+update.checking = Buscando una versión nueva
+update.checking.text = Es solo un momento.
+update.newest = Tienes la última versión
+# {0} time, for example 18:30
+update.newest.text = Última búsqueda: {0}.
+update.found = Ya está aquí la versión {0}
+update.found.text = Tú tienes la versión {0}.
+update.installed = Versión {0} instalada
+update.installed.text = Cierra la app y ábrela otra vez para usarla.
+update.offline = Sin conexión con GitHub
+update.offline.text = Revisa tu conexión a internet e inténtalo otra vez. Algunas redes bloquean GitHub.
+update.trouble = GitHub tiene un problema
+update.trouble.text = Inténtalo otra vez en unos minutos.
+update.insecure = No hay conexión segura
+update.insecure.text = Mira si la fecha y la hora de tu PC están bien. Una Wi-Fi pública, un antivirus o la red del colegio también pueden bloquear la conexión.
+update.strange = Esa no era la página de verdad
+update.strange.text = Hemos ignorado la respuesta. Si usas una Wi-Fi pública, primero inicia sesión en ella con tu navegador.
+
+# Installing an update
+offer.text = Tienes la versión {0}. Actualizar lleva menos de un minuto y no pierdes tus ajustes.
+install = Actualizando a la versión {0}
+install.text = Puedes seguir jugando. No se cambia nada hasta que la versión nueva esté comprobada.
+install.download = Descargando
+install.try = Comprobando la versión nueva
+install.replace = Cambiando la versión vieja por la nueva
+install.done = La app se va a cerrar y abrir otra vez. Windows te pedirá permiso, como siempre.
+install.good = Ya tienes la versión {0}
+install.good.text = La actualización ha ido bien.
+install.fail = La actualización no ha funcionado
+install.offline = Se ha perdido la conexión, así que no se ha cambiado nada. Revisa tu conexión a internet e inténtalo otra vez.
+install.broken = La descarga estaba dañada, así que no se ha cambiado nada. Inténtalo otra vez.
+install.start = La versión nueva no funciona en este PC, así que no se ha cambiado nada. Sigues teniendo la de antes. Puede que tu antivirus haya bloqueado la nueva.
+install.blocked = Aquí no se ha podido reemplazar la versión vieja, así que no se ha cambiado nada. Puedes descargar la nueva desde nuestra página.
+link.fail = La página no se ha abierto
+link.fail.text = Escribe esta dirección en tu navegador:\n{0}
+
+# What's new
+news.mine = Tu versión
+# Dates: d day, MMMM month, yyyy year, HH:mm time. Other words go in ' '
+date = d 'de' MMMM 'de' yyyy
+date.time = d 'de' MMMM, HH:mm
+
+# Questions and answers
+faq.1 = El juego dice que "no tengo derecho" a usar este idioma
+faq.1.text = Tu copia del juego no incluye ese idioma, y esta herramienta no puede cambiar eso. Sal de la EA app, elige el juego aquí y haz clic en "Deshacer cambio". Luego pregunta al soporte de EA, o a la tienda donde lo compraste, si pueden añadirlo.
+faq.2 = En la EA app aparece "Descargar" en vez de "Jugar"
+faq.2.text = No hagas clic en "Descargar". Sal de la EA app, elige el juego aquí y haz clic en "Deshacer cambio".
+faq.3 = En mi idioma aparece "Falta en tu PC"
+faq.3.text = Sus archivos no están instalados, y esta herramienta no puede descargarlos. Reinstala el juego en la EA app y elige ese idioma. Si no aparece, tu copia no lo incluye.
+faq.4 = El juego sigue en el idioma de antes
+faq.4.text = Comprueba que has salido de la EA app. No basta con cerrar la ventana. Si el idioma que quieres ya está marcado como "Actual", cambia a otro y vuelve enseguida al tuyo. Reparar, actualizar o reinstalar un juego también puede devolverlo al idioma de antes.
+faq.5 = Mi juego no está en la lista
+faq.5.text = La herramienta solo encuentra juegos instalados con la EA app que guardan su idioma en Windows. Deja que termine la instalación, cierra esta app y ábrela otra vez.
+faq.6 = "El servicio en segundo plano de EA no se ha parado"
+faq.6.text = Reinicia tu PC e inténtalo otra vez antes de abrir la EA app.
+faq.7 = Windows me da un aviso sobre esta app
+faq.7.text = No está firmada, así que Windows no puede saber quién la ha hecho. Usa solo una copia de la página original y deja el antivirus activado. Si el PC no es tuyo, pregunta antes a su dueño.
+
+# What's new, one line per version, points separated by \n
+news.2.6 = La app habla diez idiomas. Elige el tuyo al abrirla por primera vez, o más tarde en Ajustes.\nLa app busca versiones nuevas y puede actualizarse sola. Míralo cuando quieras en la nueva página "Acerca de".\nUna nueva pantalla de Bienvenida te enseña dónde está el proyecto en GitHub.\nLos dobles clics y los clics muy rápidos ya no confunden a la app.
+news.2.5 = El logo de la página de Bienvenida ahora se forma como si fuera líquido: una línea fluye hasta convertirse en la E.\nLas listas ahora se abren justo debajo de su casilla.\nElectronicTools es de código abierto. Tus ideas son bienvenidas en GitHub (tarasenkofedor/electronictools).
+news.2.4 = La página de Bienvenida ahora muestra cómo nace el logo: una línea de luz que se abre y forma la E.
+news.2.3 = Logo nuevo: una E que funciona como un prisma. Entra luz blanca y salen tres colores.
+news.2.2 = Logo nuevo: una máscara con tres ranuras que forman una E.\nLa etiqueta "Actual" muestra en qué idioma está cada juego.\nYa no se puede cambiar un idioma por el mismo.\nBotones "Atrás" y "Siguiente" debajo de los pasos.
+news.2.1 = Logo nuevo: una caja de herramientas con un rayo.\nUna página de Bienvenida para volver a ver la introducción.
+news.2.0 = Nombre nuevo: ElectronicTools. Después de la herramienta de idioma pueden llegar más.\nLos pasos ahora tienen animaciones.\nUna introducción corta al abrir la app por primera vez.\nBanderas al lado de los idiomas.\nLa "i" al lado de "Idioma" explica cada estado y cómo llegar a "Listo".\nPreguntas y respuestas sobre la herramienta de idioma, y esta página.\nLa pregunta antes de cada cambio tiene un diseño nuevo.
+news.1.1 = El botón de deshacer va con el juego que elijas, así que ya no se mezclan varios juegos.\nJuegos más nuevos: la app se da cuenta si faltan los archivos de un idioma.\nExplica el error de "no tienes derecho": tu copia tiene que incluir el idioma.
+news.1.0 = Diseño nuevo, con listas y ventanas propias y una barra de progreso.\nMuestra en directo si la EA app o un juego siguen abiertos.\nImágenes paso a paso.
+news.0.9 = Primera versión: cambia el idioma de un juego y permite deshacerlo.

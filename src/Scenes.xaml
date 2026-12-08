@@ -27,7 +27,7 @@
             <Path Fill="#16244F" Data="M0,200 L70,150 L130,186 L210,128 L290,190 L360,160 L476,206 L476,244 L0,244 Z"/>
             <Path Fill="#0C1530" Data="M0,226 L110,188 L220,222 L330,196 L476,232 L476,244 L0,244 Z"/>
           </Canvas>
-          <TextBlock Canvas.Left="16" Canvas.Top="10" Text="Your game" Style="{StaticResource Bold}" FontSize="15"/>
+          <TextBlock Canvas.Left="16" Canvas.Top="10" Text="{DynamicResource t.scene.game}" Style="{StaticResource Bold}" FontSize="15"/>
           <Border x:Name="hot" Canvas.Left="424" Width="52" Height="40" Background="#FF4747" CornerRadius="0,10,0,0"/>
           <Path Canvas.Left="443" Canvas.Top="13" Data="M0,0 L14,14 M14,0 L0,14" Stroke="White" StrokeThickness="2.4"/>
         </Canvas>
@@ -56,7 +56,7 @@
               <Rectangle Style="{StaticResource Bar}" Canvas.Left="18" Canvas.Top="124" Width="104"/>
               <Rectangle Style="{StaticResource Bar}" Canvas.Left="18" Canvas.Top="154" Width="76"/>
               <Border x:Name="exit" Canvas.Left="8" Canvas.Top="178" Width="188" Height="42" CornerRadius="8" Background="#276AFC"/>
-              <TextBlock Canvas.Left="20" Canvas.Top="187" Text="Exit" Style="{StaticResource Bold}" FontSize="19"/>
+              <TextBlock Canvas.Left="20" Canvas.Top="187" Text="{DynamicResource t.scene.exit}" Style="{StaticResource Bold}" FontSize="19"/>
             </Canvas>
           </Border>
         </Canvas>
@@ -87,7 +87,7 @@
           <Rectangle Style="{StaticResource Bar}" Canvas.Left="20" Canvas.Top="54" Width="84"/>
           <Rectangle Canvas.Left="14" Canvas.Top="80" Width="152" Height="2" Fill="#343647"/>
           <Border x:Name="exit" Canvas.Left="8" Canvas.Top="94" Width="164" Height="44" CornerRadius="8" Background="#276AFC"/>
-          <TextBlock Canvas.Left="20" Canvas.Top="104" Text="Exit" Style="{StaticResource Bold}" FontSize="19"/>
+          <TextBlock Canvas.Left="20" Canvas.Top="104" Text="{DynamicResource t.scene.exit.clock}" Style="{StaticResource Bold}" FontSize="19"/>
         </Canvas>
       </Border>
       <StackPanel x:Name="mouse" Canvas.Left="456" Canvas.Top="196" Orientation="Horizontal">
@@ -95,7 +95,7 @@
           <Path Data="M15,1 A14,14 0 0 1 29,15 V19 H15 Z" Fill="#276AFC"/>
           <Path Data="M15,1 A14,14 0 0 1 29,15 V29 A14,14 0 0 1 1,29 V15 A14,14 0 0 1 15,1 Z M15,1 V19 M1,19 H29" Stroke="White" StrokeThickness="2"/>
         </Canvas>
-        <TextBlock Text="Right-click" Style="{StaticResource Bold}" FontSize="16" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        <TextBlock Text="{DynamicResource t.scene.right}" Style="{StaticResource Bold}" FontSize="16" VerticalAlignment="Center" Margin="10,0,0,0"/>
       </StackPanel>
     </Canvas>
   </DataTemplate>
@@ -116,7 +116,7 @@
           <Canvas x:Name="button" Canvas.Left="30" Canvas.Top="214">
             <Border Width="216" Height="46" CornerRadius="8" Background="#276AFC"/>
             <Border x:Name="glow" Width="216" Height="46" CornerRadius="8" Background="White"/>
-            <TextBlock Width="216" TextAlignment="Center" Canvas.Top="11" Text="Change language" FontSize="17" FontWeight="ExtraBold" Foreground="White"/>
+            <Viewbox Canvas.Left="10" Canvas.Top="10" Width="196" Height="25" StretchDirection="DownOnly"><TextBlock Text="{DynamicResource t.change}" FontSize="17" FontWeight="ExtraBold" Foreground="White"/></Viewbox>
           </Canvas>
           <Canvas x:Name="bar" Canvas.Left="30" Canvas.Top="250">
             <Border Width="416" Height="10" CornerRadius="5" Background="#45465A"/>
@@ -128,11 +128,11 @@
               <Image Source="pack://application:,,,/flags/us.png" Width="28" Height="21" Canvas.Left="14" Canvas.Top="17"/>
               <TextBlock Canvas.Left="54" Canvas.Top="16" Text="English" Style="{StaticResource Bold}"/>
               <Ellipse Canvas.Left="324" Canvas.Top="23" Width="9" Height="9" Fill="#00FF84"/>
-              <TextBlock Canvas.Left="342" Canvas.Top="17" Text="Ready" FontSize="15" Foreground="White"/>
+              <TextBlock Canvas.Left="342" Canvas.Top="17" Text="{DynamicResource t.ready}" FontSize="15" Foreground="White"/>
               <Image Source="pack://application:,,,/flags/ru.png" Width="28" Height="21" Canvas.Left="14" Canvas.Top="65"/>
               <TextBlock Canvas.Left="54" Canvas.Top="64" Text="Русский" Style="{StaticResource Bold}"/>
               <Ellipse Canvas.Left="324" Canvas.Top="71" Width="9" Height="9" Fill="#00FF84"/>
-              <TextBlock Canvas.Left="342" Canvas.Top="65" Text="Ready" FontSize="15" Foreground="White"/>
+              <TextBlock Canvas.Left="342" Canvas.Top="65" Text="{DynamicResource t.ready}" FontSize="15" Foreground="White"/>
             </Canvas>
           </Border>
         </Canvas>
@@ -154,13 +154,13 @@
             <Path Fill="#16244F" Data="M0,130 L44,96 L80,124 L124,92 L186,138 L186,186 L0,186 Z"/>
             <Path Fill="#0C1530" Data="M0,158 L60,134 L120,160 L186,142 L186,186 L0,186 Z"/>
           </Canvas>
-          <TextBlock Canvas.Left="246" Canvas.Top="76" Text="Your game" FontSize="26" FontWeight="ExtraBold" Foreground="White"/>
+          <TextBlock Canvas.Left="246" Canvas.Top="76" Text="{DynamicResource t.scene.game}" FontSize="26" FontWeight="ExtraBold" Foreground="White"/>
           <Rectangle Style="{StaticResource Bar}" Canvas.Left="247" Canvas.Top="126" Width="176"/>
           <Rectangle Style="{StaticResource Bar}" Canvas.Left="247" Canvas.Top="148" Width="120"/>
           <Border Canvas.Left="246" Canvas.Top="196" Width="168" Height="58" CornerRadius="9" Background="#276AFC"/>
           <Border x:Name="glow" Canvas.Left="246" Canvas.Top="196" Width="168" Height="58" CornerRadius="9" Background="White"/>
           <Path Canvas.Left="290" Canvas.Top="216" Data="M0,0 L15,9 L0,18 Z" Fill="White" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round"/>
-          <TextBlock Canvas.Left="318" Canvas.Top="210" Text="Play" FontSize="22" FontWeight="ExtraBold" Foreground="White"/>
+          <TextBlock Canvas.Left="318" Canvas.Top="210" Text="{DynamicResource t.scene.play}" FontSize="22" FontWeight="ExtraBold" Foreground="White"/>
         </Canvas>
       </Border>
       <Canvas x:Name="game" Canvas.Left="60" Canvas.Top="24" Width="520" Height="312" RenderTransformOrigin="0.5,0.5">
@@ -171,9 +171,9 @@
         <Ellipse Canvas.Left="344" Canvas.Top="52" Width="116" Height="116" Fill="{StaticResource Planet}"/>
         <Path Fill="#16244F" Data="M0,256 L80,200 L150,240 L240,180 L330,244 L410,206 L520,262 L520,312 L0,312 Z"/>
         <Path Fill="#0C1530" Data="M0,286 L120,246 L240,284 L360,256 L520,294 L520,312 L0,312 Z"/>
-        <TextBlock Canvas.Left="44" Canvas.Top="62" Text="New game" FontSize="32" FontWeight="ExtraBold" Foreground="White"/>
-        <TextBlock Canvas.Left="44" Canvas.Top="112" Text="Continue" FontSize="22" FontWeight="SemiBold" Foreground="White" Opacity="0.75"/>
-        <TextBlock Canvas.Left="44" Canvas.Top="148" Text="Settings" FontSize="22" FontWeight="SemiBold" Foreground="White" Opacity="0.75"/>
+        <TextBlock Canvas.Left="44" Canvas.Top="62" Text="{DynamicResource t.scene.new}" FontSize="32" FontWeight="ExtraBold" Foreground="White"/>
+        <TextBlock Canvas.Left="44" Canvas.Top="112" Text="{DynamicResource t.scene.continue}" FontSize="22" FontWeight="SemiBold" Foreground="White" Opacity="0.75"/>
+        <TextBlock Canvas.Left="44" Canvas.Top="148" Text="{DynamicResource t.scene.settings}" FontSize="22" FontWeight="SemiBold" Foreground="White" Opacity="0.75"/>
       </Canvas>
     </Canvas>
   </DataTemplate>
@@ -190,9 +190,9 @@
   </Style>
   <DataTemplate x:Key="Limits">
     <Canvas Width="640" Height="360">
-      <Border x:Name="row1" Style="{StaticResource Row}" Canvas.Left="100" Canvas.Top="50"><Canvas><Image Canvas.Left="22" Canvas.Top="23" Source="pack://application:,,,/flags/us.png" Width="40" Height="30"/><TextBlock Canvas.Left="80" Canvas.Top="24" Text="English" Style="{StaticResource Bold}" FontSize="22"/><Ellipse Canvas.Left="256" Canvas.Top="33" Width="12" Height="12" Fill="#00FF84"/><TextBlock Canvas.Left="280" Canvas.Top="26" Text="Ready" FontSize="19" Foreground="White"/></Canvas></Border>
-      <Border x:Name="row2" Style="{StaticResource Row}" Canvas.Left="100" Canvas.Top="142"><Canvas><Image Canvas.Left="22" Canvas.Top="23" Source="pack://application:,,,/flags/pl.png" Width="40" Height="30"/><TextBlock Canvas.Left="80" Canvas.Top="24" Text="Polski" Style="{StaticResource Bold}" FontSize="22"/><Ellipse Canvas.Left="256" Canvas.Top="33" Width="12" Height="12" Fill="#FFC247"/><TextBlock Canvas.Left="280" Canvas.Top="26" Text="Might work" FontSize="19" Foreground="White"/></Canvas></Border>
-      <Border x:Name="row3" Style="{StaticResource Row}" Canvas.Left="100" Canvas.Top="234"><Canvas><Image Canvas.Left="22" Canvas.Top="23" Source="pack://application:,,,/flags/es.png" Width="40" Height="30" Opacity="0.5"/><TextBlock Canvas.Left="80" Canvas.Top="24" Text="Español" Style="{StaticResource Bold}" FontSize="22" Opacity="0.55"/><Ellipse Canvas.Left="256" Canvas.Top="33" Width="12" Height="12" Fill="#8A8996"/><TextBlock Canvas.Left="280" Canvas.Top="26" Text="Not on this PC" FontSize="19" Foreground="#C9C8CF"/></Canvas></Border>
+      <Border x:Name="row1" Style="{StaticResource Row}" Canvas.Left="100" Canvas.Top="50"><Canvas><Image Canvas.Left="22" Canvas.Top="23" Source="pack://application:,,,/flags/us.png" Width="40" Height="30"/><TextBlock Canvas.Left="80" Canvas.Top="24" Text="English" Style="{StaticResource Bold}" FontSize="22"/><Ellipse Canvas.Left="222" Canvas.Top="33" Width="12" Height="12" Fill="#00FF84"/><TextBlock Canvas.Left="246" Canvas.Top="26" Text="{DynamicResource t.ready}" FontSize="19" Foreground="White"/></Canvas></Border>
+      <Border x:Name="row2" Style="{StaticResource Row}" Canvas.Left="100" Canvas.Top="142"><Canvas><Image Canvas.Left="22" Canvas.Top="23" Source="pack://application:,,,/flags/pl.png" Width="40" Height="30"/><TextBlock Canvas.Left="80" Canvas.Top="24" Text="Polski" Style="{StaticResource Bold}" FontSize="22"/><Ellipse Canvas.Left="222" Canvas.Top="33" Width="12" Height="12" Fill="#FFC247"/><TextBlock Canvas.Left="246" Canvas.Top="26" Text="{DynamicResource t.maybe}" FontSize="19" Foreground="White"/></Canvas></Border>
+      <Border x:Name="row3" Style="{StaticResource Row}" Canvas.Left="100" Canvas.Top="234"><Canvas><Image Canvas.Left="22" Canvas.Top="23" Source="pack://application:,,,/flags/es.png" Width="40" Height="30" Opacity="0.5"/><TextBlock Canvas.Left="80" Canvas.Top="24" Text="Español" Style="{StaticResource Bold}" FontSize="22" Opacity="0.55"/><Ellipse Canvas.Left="222" Canvas.Top="33" Width="12" Height="12" Fill="#8A8996"/><TextBlock Canvas.Left="246" Canvas.Top="26" Text="{DynamicResource t.missing}" FontSize="19" Foreground="#C9C8CF"/></Canvas></Border>
     </Canvas>
   </DataTemplate>
 
@@ -204,6 +204,31 @@
         <Ellipse Fill="#276AFC"/>
         <Path Data="M34,41 H58 A13,13 0 0 1 58,67 H40 M44,30 L33,41 L44,52" Stroke="White" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
       </Grid>
+    </Canvas>
+  </DataTemplate>
+
+  <!-- The project page. The real button sits below it -->
+  <DataTemplate x:Key="Open">
+    <Canvas Width="640" Height="360">
+      <Border Canvas.Left="110" Canvas.Top="26" Width="420" Height="232" CornerRadius="16" Background="#272939">
+        <Canvas>
+          <Ellipse Canvas.Left="24" Canvas.Top="25" Width="22" Height="22" Fill="#4A4C62"/>
+          <TextBlock Canvas.Left="60" Canvas.Top="25" Text="tarasenkofedor/electronictools" Style="{StaticResource Bold}" FontSize="16"/>
+          <Border Canvas.Left="346" Canvas.Top="16" Width="52" Height="40" CornerRadius="10" BorderBrush="#62626F" BorderThickness="2">
+            <Grid>
+              <Path Data="M12,1.8 L15.1,8.4 L22.2,9.2 L16.9,14 L18.4,21 L12,17.5 L5.6,21 L7.1,14 L1.8,9.2 L8.9,8.4 Z" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Path x:Name="gold" Data="M12,1.8 L15.1,8.4 L22.2,9.2 L16.9,14 L18.4,21 L12,17.5 L5.6,21 L7.1,14 L1.8,9.2 L8.9,8.4 Z" Fill="#FFC247" Stroke="#FFC247" StrokeThickness="2" StrokeLineJoin="Round" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+          <Rectangle Canvas.Left="0" Canvas.Top="72" Width="420" Height="2" Fill="#3A3C50"/>
+          <Canvas Canvas.Left="24" Canvas.Top="98">
+            <Rectangle x:Name="line1" Width="150" Height="12" RadiusX="6" RadiusY="6" Fill="#B184EE" RenderTransformOrigin="0,0.5"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+            <Rectangle x:Name="line2" Canvas.Left="28" Canvas.Top="32" Width="250" Height="12" RadiusX="6" RadiusY="6" Fill="#76C4F6" RenderTransformOrigin="0,0.5"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+            <Rectangle x:Name="line3" Canvas.Left="28" Canvas.Top="64" Width="190" Height="12" RadiusX="6" RadiusY="6" Fill="#35CB90" RenderTransformOrigin="0,0.5"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+            <Rectangle x:Name="line4" Canvas.Top="96" Width="104" Height="12" RadiusX="6" RadiusY="6" Fill="#62626F" RenderTransformOrigin="0,0.5"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+          </Canvas>
+        </Canvas>
+      </Border>
     </Canvas>
   </DataTemplate>
 </ResourceDictionary>

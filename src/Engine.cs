@@ -49,6 +49,7 @@ namespace ElectronicTools
     public sealed class UserError : Exception
     {
         public readonly Problem Kind;
+        public string What = "";   // the name of the game that is open
         public UserError(string m, Problem kind = Problem.Other) : base(m) { Kind = kind; }
     }
 
@@ -70,6 +71,7 @@ namespace ElectronicTools
         public string Backups = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "ElectronicTools");
         public string Settings = @"Software\ElectronicTools";   // in the current user's part of the registry
         public bool LockBackups = true;
+        public UpdateConfig Updates = new UpdateConfig();
         public Func<IList<Game>, UserError> FindOpen = SystemState.FindOpen;   // null when the games and the EA app are closed
         public Action StopLauncher = SystemState.StopLauncher;
         public string Record { get { return Path.Combine(EaData, StoreFolder, "IS"); } }
@@ -85,12 +87,23 @@ namespace ElectronicTools
 
         // ---------- settings ----------
 
-        /// <summary>The last version whose news the user has seen, or null on the first start.</summary>
-        public string SeenVersion
+        /// <summary>What the user chose. SeenVersion: the last version whose news they have seen. Language: the app's own. AutoCheck: "no" turns
+        /// the search for updates at the start off. LaterVersion: an update they don't want to be asked about again. UpdatedTo: the version an update has just installed. All are null at first.</summary>
+        public string this[string setting]
         {
-            get { using (var k = Registry.CurrentUser.OpenSubKey(cfg.Settings)) return k == null ? null : k.GetValue("SeenVersion") as string; }
-            set { using (var k = Registry.CurrentUser.CreateSubKey(cfg.Settings)) k.SetValue("SeenVersion", value); }
+            get { using (var k = Registry.CurrentUser.OpenSubKey(cfg.Settings)) return k == null ? null : k.GetValue(setting) as string; }
+            set
+            {
+                // Not worth an error: the app works without them.
+                try { using (var k = Registry.CurrentUser.CreateSubKey(cfg.Settings)) k.SetValue(setting, value); }
+                catch (UnauthorizedAccessException) { }
+                catch (IOException) { }
+                catch (System.Security.SecurityException) { }
+            }
         }
+
+        /// <summary>The updater works with its own small set of outside things.</summary>
+        public UpdateConfig Updates { get { return cfg.Updates; } }
 
         // ---------- discovery ----------
 
@@ -276,17 +289,17 @@ namespace ElectronicTools
         {
             report = report ?? delegate { };
             var opt = game.Options.FirstOrDefault(o => o.Code == locale);
-            if (opt == null || !LocaleRx.IsMatch(locale)) throw new UserError("This game doesn't list that language.");
-            if (game.IsSetTo(locale)) throw new UserError("The game is already set to that language.");
-            if (opt.State == LangState.Missing) throw new UserError("The files for that language aren't on this PC.");
+            if (opt == null || !LocaleRx.IsMatch(locale)) throw new UserError(Words.Get("error.unlisted"));
+            if (game.IsSetTo(locale)) throw new UserError(Words.Get("error.same"));
+            if (opt.State == LangState.Missing) throw new UserError(Words.Get("error.missing"));
             if (!Directory.Exists(Path.GetDirectoryName(cfg.Record)))
-                throw new UserError("The EA app's data folder wasn't found. Open the EA app once, sign in, exit it and try again.");
-            report(1, 5, "Checking that everything is closed");
+                throw new UserError(Words.Get("error.nodata"));
+            report(1, 5, Words.Get("step.check"));
             CheckClosed(allGames);
-            report(2, 5, "Stopping the EA background service");
+            report(2, 5, Words.Get("step.service"));
             cfg.StopLauncher();
 
-            report(3, 5, "Saving a backup");
+            report(3, 5, Words.Get("step.backup"));
             var targets = game.Values;
             PrepareBackups();
             var folder = Path.Combine(cfg.Backups, DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
@@ -295,7 +308,7 @@ namespace ElectronicTools
             if (File.Exists(cfg.Record))
             {
                 File.Copy(cfg.Record, saved);
-                if (Hash(cfg.Record) != Hash(saved)) throw new UserError("The backup didn't match. Nothing was changed.");
+                if (Hash(cfg.Record) != Hash(saved)) throw new UserError(Words.Get("error.backup"));
             }
             File.WriteAllLines(Path.Combine(folder, "changes.tsv"),
                 targets.Select(t => string.Join("\t", t.View.ToString(), t.Path, t.Locale, locale)), Encoding.UTF8);
@@ -303,9 +316,9 @@ namespace ElectronicTools
             var done = new List<RegValue>();
             try
             {
-                report(4, 5, "Saving the new language");
+                report(4, 5, Words.Get("step.write"));
                 foreach (var t in targets) { Write(t.View, t.Path, locale); done.Add(t); }
-                report(5, 5, "Resetting the EA app's saved language");
+                report(5, 5, Words.Get("step.reset"));
                 File.Delete(cfg.Record);   // the EA app rebuilds this on its next start, reading Locale from the registry
             }
             catch
@@ -343,18 +356,18 @@ namespace ElectronicTools
             report = report ?? delegate { };
             PrepareBackups();
             var change = LatestChange(game);
-            if (change == null) throw new UserError("There is nothing to undo.");
+            if (change == null) throw new UserError(Words.Get("error.nothing"));
             var log = Path.Combine(change.Folder, "changes.tsv");
             var rows = File.ReadAllLines(log).Select(l => l.Split('\t')).ToList();
             if (rows.Any(r => r.Length != 4 || !LocaleRx.IsMatch(r[2]) || !r[1].StartsWith(cfg.Software + "\\", StringComparison.Ordinal)))
-                throw new UserError("The backup is damaged. Nothing was changed.");
-            report(1, 4, "Checking that everything is closed");
+                throw new UserError(Words.Get("error.damaged"));
+            report(1, 4, Words.Get("step.check"));
             CheckClosed(allGames);
-            report(2, 4, "Stopping the EA background service");
+            report(2, 4, Words.Get("step.service"));
             cfg.StopLauncher();
-            report(3, 4, "Putting the old language back");
+            report(3, 4, Words.Get("step.restore"));
             foreach (var r in rows) Write((RegistryView)Enum.Parse(typeof(RegistryView), r[0]), r[1], r[2]);
-            report(4, 4, "Resetting the EA app's saved language");
+            report(4, 4, Words.Get("step.reset"));
             File.Delete(cfg.Record);
             File.Move(log, Path.Combine(change.Folder, "undone.tsv"));
         }
@@ -373,23 +386,37 @@ namespace ElectronicTools
                 return Convert.ToBase64String(h.ComputeHash(s));
         }
 
-        // We run as admin and any user can create folders in ProgramData, so only trust a backup folder
-        // that administrators own. A new one is created so that only administrators can open it.
+        static readonly SecurityIdentifier Admins = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null), System = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
+
+        /// <summary>For a new folder that only administrators and Windows itself can open.</summary>
+        public static DirectorySecurity AdminsOnly()
+        {
+            var sec = new DirectorySecurity();
+            sec.SetOwner(Admins);
+            sec.SetAccessRuleProtection(true, false);
+            foreach (var sid in new[] { Admins, System })
+                sec.AddAccessRule(new FileSystemAccessRule(sid, FileSystemRights.FullControl,
+                    InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+            return sec;
+        }
+
+        // We run as admin and any user can create folders in ProgramData, so only trust a backup folder that administrators own.
         void PrepareBackups()
         {
             if (!cfg.LockBackups) { Directory.CreateDirectory(cfg.Backups); return; }
-            var admins = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null);
-            var system = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
-            var sec = new DirectorySecurity();
-            sec.SetOwner(admins);
-            sec.SetAccessRuleProtection(true, false);
-            foreach (var sid in new[] { admins, system })
-                sec.AddAccessRule(new FileSystemAccessRule(sid, FileSystemRights.FullControl,
-                    InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
-            Directory.CreateDirectory(cfg.Backups, sec);
-            var owner = Directory.GetAccessControl(cfg.Backups, AccessControlSections.Owner).GetOwner(typeof(SecurityIdentifier));
-            if ((File.GetAttributes(cfg.Backups) & FileAttributes.ReparsePoint) != 0 || !(owner.Equals(admins) || owner.Equals(system)))
-                throw new UserError("The backup folder isn't safe to use:\n" + cfg.Backups + "\nDelete it and try again.");
+            Directory.CreateDirectory(cfg.Backups, AdminsOnly());
+            var sec = Directory.GetAccessControl(cfg.Backups, AccessControlSections.Owner | AccessControlSections.Access);
+            var owner = sec.GetOwner(typeof(SecurityIdentifier));
+            if ((File.GetAttributes(cfg.Backups) & FileAttributes.ReparsePoint) != 0 || !(owner.Equals(Admins) || owner.Equals(System)))
+                throw new UserError(Words.Get("error.folder", cfg.Backups));
+            // Whoever opened the folder in Explorer got lasting access to it. Take that back, but keep the backups: Undo needs them.
+            if (!OnlyAdmins(sec)) Directory.SetAccessControl(cfg.Backups, AdminsOnly());
+        }
+
+        public static bool OnlyAdmins(DirectorySecurity sec)
+        {
+            return sec.GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>()
+                .All(r => r.AccessControlType == AccessControlType.Deny || r.IdentityReference.Equals(Admins) || r.IdentityReference.Equals(System));
         }
     }
 
@@ -408,9 +435,9 @@ namespace ElectronicTools
                     if (p.ProcessName.Equals("EADesktop", StringComparison.OrdinalIgnoreCase)) eaOpen = true;
                     var exe = ExePath(p.Id);
                     var g = exe == null ? null : games.FirstOrDefault(x => exe.StartsWith(x.InstallDir + "\\", StringComparison.OrdinalIgnoreCase));
-                    if (g != null) return new UserError(g.Name + " is still running. Save and quit the game first.", Problem.GameOpen);
+                    if (g != null) return new UserError(Words.Get("error.game", g.Name), Problem.GameOpen) { What = g.Name };
                 }
-            return eaOpen ? new UserError("The EA app is still running. Closing its window isn't enough.", Problem.EaOpen) : null;
+            return eaOpen ? new UserError(Words.Get("error.ea"), Problem.EaOpen) : null;
         }
 
         static string ExePath(int pid)
@@ -441,8 +468,8 @@ namespace ElectronicTools
                         s.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(30));
                     }
             }
-            catch (InvalidOperationException) { throw new UserError("Couldn't stop the EA background service. Is the EA app installed?\n\nNothing was changed."); }
-            catch (System.ServiceProcess.TimeoutException) { throw new UserError("The EA background service didn't stop. Restart your PC and try again.\n\nNothing was changed."); }
+            catch (InvalidOperationException) { throw new UserError(Words.Get("error.service")); }
+            catch (System.ServiceProcess.TimeoutException) { throw new UserError(Words.Get("error.stuck")); }
 
             for (var i = 0; i < 20; i++)
             {
@@ -456,7 +483,7 @@ namespace ElectronicTools
                 }
                 Thread.Sleep(500);
             }
-            throw new UserError("The EA app didn't close completely. Restart your PC and try again.\n\nNothing was changed.");
+            throw new UserError(Words.Get("error.close"));
         }
     }
 }

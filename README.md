@@ -39,6 +39,8 @@ The language tool is the first one. More will follow, and [you can suggest them]
    **More info → Run anyway**. Please don't turn off your antivirus.
 3. It asks for administrator rights, because the settings it changes belong to Windows. If it isn't your PC, ask the owner.
 
+After that, the app can update itself: it tells you when there is a new version.
+
 `SHA256.txt` is optional: it lets you check that your download is the original file. `Get-FileHash ElectronicTools.exe` should show the same code.
 
 ## What it can do
@@ -48,12 +50,16 @@ The language tool is the first one. More will follow, and [you can suggest them]
 | <img src="docs/images/pick.png" alt="List of languages with their status"><br>**See which languages are ready** on your PC | <img src="docs/images/question.png" alt="Question before a change"><br>**Switch with one click**, after a clear question |
 | <img src="docs/images/guide.png" alt="Animated step by step guide"><br>**Follow along** with animated steps | <img src="docs/images/faq.png" alt="Questions and answers"><br>**Find answers** when something goes wrong |
 | <img src="docs/images/welcome.png" alt="Welcome page"><br>**Start easily** with a short intro | <img src="docs/images/news.png" alt="What's new page"><br>**See what's new** in each version |
+| <img src="docs/images/languages.png" alt="First page with the list of languages"><br>**Use it in your language**, ten to choose from | <img src="docs/images/about.png" alt="About page with the check for updates"><br>**Stay up to date** with one click |
+| <img src="docs/images/settings.png" alt="Settings page"><br>**Set it up your way** | <img src="docs/images/open.png" alt="Welcome slide with a button to GitHub"><br>**Look inside**, the code is open |
 
 - Finds your installed EA games by itself
 - Makes a backup first, and **Undo** brings the old language back
 - Shows live whether the game and the EA app are closed
 - Works with several games at once, each in its own language
-- Doesn't touch saves or game files, doesn't go online, collects nothing
+- Speaks English, Русский, Українська, Polski, Deutsch, Français, Español, Italiano, Português and Türkçe
+- Keeps itself up to date, if you like. It only asks GitHub for the newest version, and you can turn that off
+- Doesn't touch saves or game files, and collects nothing
 
 ## How to use it
 
@@ -111,7 +117,6 @@ All of this was tried on one Windows 11 PC. Windows 10 isn't tested yet.
 - **FPS unlock** for single-player games that allow it
 - **Save backup** before you reinstall
 - **Game doctor** that checks for the usual problems
-- **More languages** for the app itself
 
 These are ideas, not promises.
 
@@ -123,6 +128,7 @@ What annoys you in your EA games? Tell us:
 - on Telegram: [t.me/business_nonstop](https://t.me/business_nonstop)
 
 Want to build something yourself? Read [CONTRIBUTING.md](CONTRIBUTING.md). You may use and change the code as you like.
+Found a wrong word in your language? Every text is in [`src/text`](src/text), and fixing one needs no programming.
 
 <details>
 <summary><b>How the language tool works</b></summary>
@@ -146,8 +152,24 @@ So the tool:
 **Undo** puts the old registry values of the chosen game back and deletes the record again. The saved record isn't copied back,
 because it doesn't know about games installed, updated or removed since.
 
-The app remembers which version's news you have seen in `HKEY_CURRENT_USER\Software\ElectronicTools`. The record's format was documented
+The app remembers its own settings, such as its language, in `HKEY_CURRENT_USER\Software\ElectronicTools`. The record's format was documented
 by the [GameFinder wiki](https://github.com/erri120/GameFinder/wiki/EA-Desktop).
+
+</details>
+
+<details>
+<summary><b>How updates work</b></summary>
+
+When it opens, and when you click **Check for updates**, the app reads one small text file from the newest release here. It contains the version, size and SHA-256 of
+the exe, signed with a key that isn't on GitHub. If you say yes, the app
+
+1. downloads the new exe into memory and checks size, SHA-256 and signature
+2. opens it once, invisibly, to see that it works on your PC
+3. swaps old and new in a single step, so you always have a working app, even if the power goes out
+4. closes and opens again, and Windows asks for permission as always
+
+If anything goes wrong before step 3, nothing is changed. The request tells GitHub your IP address, like any visit to a website, and nothing else about you. **Settings** has a switch for
+the automatic search.
 
 </details>
 
@@ -162,7 +184,8 @@ You need nothing but Windows; the script uses the compiler that comes with it.
 | File | What's in it |
 |---|---|
 | `src/Engine.cs` | Finding games, changing languages, undo |
-| `src/Content.cs` | All longer texts: steps, intro, statuses, FAQ |
+| `src/text` | Every text, one file per language |
+| `src/Updater.cs`, `src/Desktop.cs` | Updates, and opening pages without administrator rights |
 | `src/Scenes.xaml`, `src/Scenes.cs`, `src/Prism.cs` | The animated pictures and the moving logo |
 | `src/Window.xaml`, `src/MainWindow.cs` | The window |
 
@@ -174,6 +197,6 @@ The `guide` folder has every step as a 1920x1080 picture and video, free to use 
 
 Code: [MIT](LICENSE). Use it, change it, share it; keep the licence text.
 Font: [Onest](https://github.com/googlefonts/onest), SIL Open Font License (`src/fonts/OFL.txt`).
-Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT (`src/flags/LICENSE.txt`).
+Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT (`src/flags/LICENSE.txt`). The GitHub logo belongs to GitHub and only marks links to it.
 
 ElectronicTools comes without any warranty. You use it at your own risk. All game names, icons and trademarks belong to their owners.

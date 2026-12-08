@@ -55,6 +55,7 @@ namespace ElectronicTools
                 case "Welcome": Welcome(mark); break;
                 case "Limits": Limits(); break;
                 case "Undo": UndoChange(); break;
+                case "Open": OpenSource(); break;
             }
             story.Duration = TimeSpan.FromSeconds(Length);
             if (name != "Welcome") Timeline.SetDesiredFrameRate(story, 60);   // the logo moves as smoothly as the screen can
@@ -195,6 +196,16 @@ namespace ElectronicTools
             Tween("spin", Angle, 2.4, 3.3, -360, 0);
             Tween("from", Opacity, 2.9, 3.2, 1);
             Tween("to", Opacity, 2.9, 3.2, 0.3);
+        }
+
+        void OpenSource()
+        {
+            Start(560, 250, 5.6, 4);
+            for (var i = 1; i <= 4; i++) Tween("line" + i, ScaleX, 0.2 + i * 0.22, 0.7 + i * 0.22, 1, 0);
+            Move(1.5, 2.4, 498, 62);
+            Click(2.6);
+            Show("gold", 2.7);
+            Zoom(Find("gold"), "gold", 2.7, 0.4, 1, 0.3);
         }
 
         // ---------- moves ----------

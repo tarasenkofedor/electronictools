@@ -10,7 +10,7 @@ using Microsoft.Win32;
 static partial class Tests
 {
     const string Root = @"Software\ElectronicToolsTest";
-    static string tmp;
+    static string tmp, root;   // root: the project folder
     static int failed;
 
     static void Check(string name, bool ok) { Console.WriteLine((ok ? "PASS  " : "FAIL  ") + name); if (!ok) failed++; }
@@ -49,6 +49,7 @@ static partial class Tests
     [STAThread]
     static int Main(string[] args)
     {
+        root = args[0];
         tmp = Path.Combine(Path.GetTempPath(), "electronictools-test-" + Guid.NewGuid().ToString("N"));
         Registry.CurrentUser.DeleteSubKeyTree(Root, false);
         try
@@ -161,6 +162,8 @@ static partial class Tests
             var open = new Config().FindOpen(real);
             Console.WriteLine("      " + (open == null ? "nothing running" : open.Message) + " (" + sw.ElapsedMilliseconds + " ms)\n");
 
+            TestUpdater();
+            TestTexts();
             TestWindow(cfg, args);
         }
         finally

@@ -2,6 +2,12 @@
 
 The app shows this file on its "What's new" page. Newest version first.
 
+## 2.6 - 8 December 2026
+- The app speaks ten languages. Pick yours on the first start, or later in Settings.
+- The app looks for new versions and can update itself. Check any time on the new About page.
+- A new Welcome slide shows where to find the project on GitHub.
+- Double-clicks and fast clicking can't confuse the app any more.
+
 ## 2.5 - 8 December 2026
 - The logo on the Welcome page now forms itself like liquid: a line flows into the E.
 - The lists now open exactly under their field.

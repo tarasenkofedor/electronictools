@@ -272,6 +272,36 @@
       </Setter>
     </Style>
 
+    <!-- GitHub's logo (from Octicons, MIT), only for links to GitHub -->
+    <Geometry x:Key="GitHubMark">M 8 0 c 4.42 0 8 3.58 8 8 a 8.013 8.013 0 0 1 -5.45 7.59 c -.4 .08 -.55 -.17 -.55 -.38 0 -.27 .01 -1.13 .01 -2.2 0 -.75 -.25 -1.23 -.54 -1.48 1.78 -.2 3.65 -.88 3.65 -3.95 0 -.88 -.31 -1.59 -.82 -2.15 .08 -.2 .36 -1.02 -.08 -2.12 0 0 -.67 -.22 -2.2 .82 -.64 -.18 -1.32 -.27 -2 -.27 -.68 0 -1.36 .09 -2 .27 -1.53 -1.03 -2.2 -.82 -2.2 -.82 -.44 1.1 -.16 1.92 -.08 2.12 -.51 .56 -.82 1.28 -.82 2.15 0 3.06 1.86 3.75 3.64 3.95 -.23 .2 -.44 .55 -.51 1.07 -.46 .21 -1.61 .55 -2.33 -.66 -.15 -.24 -.6 -.83 -1.23 -.82 -.67 .01 -.27 .38 .01 .53 .34 .19 .73 .9 .82 1.13 .16 .45 .68 1.31 2.69 .94 0 .67 .01 1.3 .01 1.49 0 .21 -.15 .45 -.55 .38 A 7.995 7.995 0 0 1 0 8 c 0 -4.42 3.58 -8 8 -8 Z</Geometry>
+
+    <!-- On/off switch -->
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <DockPanel Background="Transparent">
+              <Grid DockPanel.Dock="Right" Width="50" Height="28" Margin="24,0,0,0" VerticalAlignment="Center">
+                <Border CornerRadius="14" Background="#45465A"/>
+                <Border x:Name="on" CornerRadius="14" Background="{StaticResource Blue}" Opacity="0"/>
+                <Ellipse x:Name="knob" Width="20" Height="20" Fill="White" HorizontalAlignment="Left" Margin="4,0,0,0"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+              </Grid>
+              <ContentPresenter/>
+            </DockPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="on" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Fast}"/><DoubleAnimation Storyboard.TargetName="knob" Storyboard.TargetProperty="RenderTransform.X" To="22" Duration="{StaticResource Slow}" EasingFunction="{StaticResource Out}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="on" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Fast}"/><DoubleAnimation Storyboard.TargetName="knob" Storyboard.TargetProperty="RenderTransform.X" To="0" Duration="{StaticResource Slow}" EasingFunction="{StaticResource Out}"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <!-- The "i" and its tooltip -->
     <Style x:Key="Help" TargetType="Button">
       <Setter Property="Cursor" Value="Help"/>
@@ -371,6 +401,12 @@
         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0" TextTrimming="CharacterEllipsis"/>
       </DockPanel>
     </DataTemplate>
+    <DataTemplate x:Key="AppLangRow">
+      <StackPanel Orientation="Horizontal">
+        <ContentControl Width="40" Height="40" Content="{Binding Tile}" ContentTemplate="{StaticResource FlagTile}" Focusable="False"/>
+        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0"/>
+      </StackPanel>
+    </DataTemplate>
     <DataTemplate x:Key="LangRow">
       <DockPanel>
         <ContentControl Width="40" Height="40" Content="{Binding Tile}" ContentTemplate="{StaticResource FlagTile}" Opacity="{Binding Dim}" Focusable="False"/>
@@ -378,7 +414,7 @@
         <Ellipse DockPanel.Dock="Right" Width="8" Height="8" Margin="8,1,8,0" Fill="{Binding Dot}" VerticalAlignment="Center"/>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0">
           <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" Opacity="{Binding Dim}"/>
-          <Border Visibility="{Binding Current}" Background="#5C5E78" CornerRadius="5" Padding="7,1,7,2" Margin="10,1,0,0" VerticalAlignment="Center"><TextBlock Text="Current" FontSize="12" FontWeight="SemiBold" Foreground="White"/></Border>
+          <Border Visibility="{Binding Current}" Background="#5C5E78" CornerRadius="5" Padding="7,1,7,2" Margin="10,1,0,0" VerticalAlignment="Center"><TextBlock Text="{DynamicResource t.current}" FontSize="12" FontWeight="SemiBold" Foreground="White"/></Border>
         </StackPanel>
       </DockPanel>
     </DataTemplate>
@@ -407,12 +443,12 @@
         <Image Source="{StaticResource Mark}" Width="18" Height="18" Margin="0,1,8,0"/>
         <TextBlock Text="ElectronicTools" FontWeight="ExtraBold" FontSize="14" VerticalAlignment="Center"/>
         <Border BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="5" Padding="6,1,6,2" Margin="10,0,0,0" VerticalAlignment="Center">
-          <TextBlock Text="Unofficial" FontSize="12" Foreground="#C9C8CF"/>
+          <TextBlock Text="{DynamicResource t.unofficial}" FontSize="12" Foreground="#C9C8CF"/>
         </Border>
       </StackPanel>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button x:Name="MinBtn" Style="{StaticResource Caption}" AutomationProperties.Name="Minimize"><Path Data="M0,0 H11" Stroke="#C9C8CF" StrokeThickness="1"/></Button>
-        <Button x:Name="CloseBtn" Style="{StaticResource Caption}" AutomationProperties.Name="Close"><Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="#C9C8CF" StrokeThickness="1.2"/></Button>
+        <Button x:Name="MinBtn" Style="{StaticResource Caption}" AutomationProperties.Name="{DynamicResource t.minimize}"><Path Data="M0,0 H11" Stroke="#C9C8CF" StrokeThickness="1"/></Button>
+        <Button x:Name="CloseBtn" Style="{StaticResource Caption}" AutomationProperties.Name="{DynamicResource t.close.window}"><Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="#C9C8CF" StrokeThickness="1.2"/></Button>
       </StackPanel>
     </Grid>
 
@@ -430,29 +466,44 @@
                 <Path Data="M11,6 V12 M11,15.6 V15.7" Stroke="Black" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
               </Grid>
             </Grid>
-            <StackPanel Margin="16,0,0,0" VerticalAlignment="Center" Width="150">
-              <TextBlock x:Name="StatusTitle" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis"/>
+            <StackPanel Margin="16,0,0,0" VerticalAlignment="Center" Width="158">
+              <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><TextBlock x:Name="StatusTitle" FontWeight="SemiBold" FontSize="14"/></Viewbox>
               <TextBlock x:Name="StatusText" FontSize="13" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"/>
             </StackPanel>
           </StackPanel>
         </Border>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,8">
+          <RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" AutomationProperties.Name="{DynamicResource t.nav.settings}">
+            <StackPanel Orientation="Horizontal">
+              <Path Width="22" Height="22" Data="M2,5.5 H11 M17,5.5 H20 M14,2.7 V8.3 M2,11 H5 M11,11 H20 M8,8.2 V13.8 M2,16.5 H11 M17,16.5 H20 M14,13.7 V19.3" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+              <TextBlock Text="{DynamicResource t.nav.settings}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="NavAbout" Style="{StaticResource Nav}" AutomationProperties.Name="{DynamicResource t.nav.about}">
+            <StackPanel Orientation="Horizontal">
+              <Path Width="22" Height="22" Data="M11,1.5 A9.5,9.5 0 1 1 10.99,1.5 Z M11,10 V15.5 M11,6.4 V6.5" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+              <TextBlock Text="{DynamicResource t.nav.about}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+              <Ellipse x:Name="UpdateDot" Width="9" Height="9" Fill="{StaticResource Blue}" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+            </StackPanel>
+          </RadioButton>
+        </StackPanel>
         <StackPanel Margin="0,12,0,0">
-          <RadioButton x:Name="NavWelcome" Style="{StaticResource Nav}" AutomationProperties.Name="Welcome">
+          <RadioButton x:Name="NavWelcome" Style="{StaticResource Nav}" AutomationProperties.Name="{DynamicResource t.nav.welcome}">
             <StackPanel Orientation="Horizontal">
               <Path Width="22" Height="22" Data="M11,1.5 A9.5,9.5 0 1 1 10.99,1.5 Z M9,7.2 L15,11 L9,14.8 Z" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round"/>
-              <TextBlock Text="Welcome" Margin="16,0,0,0" VerticalAlignment="Center"/>
+              <TextBlock Text="{DynamicResource t.nav.welcome}" Margin="16,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
           </RadioButton>
-          <RadioButton x:Name="NavLanguage" Style="{StaticResource Nav}" IsChecked="True" AutomationProperties.Name="Language">
+          <RadioButton x:Name="NavLanguage" Style="{StaticResource Nav}" IsChecked="True" AutomationProperties.Name="{DynamicResource t.nav.language}">
             <StackPanel Orientation="Horizontal">
               <Path Width="22" Height="22" Data="M4,2 H18 A3,3 0 0 1 21,5 V13 A3,3 0 0 1 18,16 H11 L6,20.5 V16 H4 A3,3 0 0 1 1,13 V5 A3,3 0 0 1 4,2 Z M6,7 H16 M6,11 H12" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-              <TextBlock Text="Language" Margin="16,0,0,0" VerticalAlignment="Center"/>
+              <TextBlock Text="{DynamicResource t.nav.language}" Margin="16,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
           </RadioButton>
-          <RadioButton x:Name="NavNews" Style="{StaticResource Nav}" AutomationProperties.Name="What's new">
+          <RadioButton x:Name="NavNews" Style="{StaticResource Nav}" AutomationProperties.Name="{DynamicResource t.nav.news}">
             <StackPanel Orientation="Horizontal">
               <Path Width="22" Height="22" Data="M11,1.5 A9.5,9.5 0 1 1 10.99,1.5 Z M11,6 V11.5 L15,14" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-              <TextBlock Text="What's new" Margin="16,0,0,0" VerticalAlignment="Center"/>
+              <TextBlock Text="{DynamicResource t.nav.news}" Margin="16,0,0,0" VerticalAlignment="Center"/>
               <Ellipse x:Name="NewsDot" Width="9" Height="9" Fill="{StaticResource Red}" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
             </StackPanel>
           </RadioButton>
@@ -464,9 +515,9 @@
         <DockPanel.RenderTransform><TranslateTransform/></DockPanel.RenderTransform>
         <DockPanel DockPanel.Dock="Top" Height="40" Margin="-12,0,0,0">
           <StackPanel Orientation="Horizontal">
-            <RadioButton x:Name="TabSwitch" Style="{StaticResource Tab}" IsChecked="True" Content="Switch"/>
-            <RadioButton x:Name="TabGuide" Style="{StaticResource Tab}" Content="How to use it"/>
-            <RadioButton x:Name="TabFaq" Style="{StaticResource Tab}" Content="FAQ"/>
+            <RadioButton x:Name="TabSwitch" Style="{StaticResource Tab}" IsChecked="True" Content="{DynamicResource t.tab.switch}"/>
+            <RadioButton x:Name="TabGuide" Style="{StaticResource Tab}" Content="{DynamicResource t.tab.guide}"/>
+            <RadioButton x:Name="TabFaq" Style="{StaticResource Tab}" Content="{DynamicResource t.tab.faq}"/>
           </StackPanel>
         </DockPanel>
         <Grid>
@@ -487,22 +538,22 @@
                 <Button x:Name="UndoBtn" Style="{StaticResource Outline}" Margin="12,0,0,0"/>
               </StackPanel>
               <StackPanel>
-                <TextBlock Text="Game" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                <ComboBox x:Name="GameBox" ItemTemplate="{StaticResource GameRow}" AutomationProperties.Name="Game"/>
+                <TextBlock Text="{DynamicResource t.game}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <ComboBox x:Name="GameBox" ItemTemplate="{StaticResource GameRow}" AutomationProperties.Name="{DynamicResource t.game}"/>
                 <DockPanel Margin="0,14,0,6">
                   <StackPanel x:Name="Counts" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
                   <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Language" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                    <Button x:Name="HelpBtn" Style="{StaticResource Help}" Margin="6,0,0,0" AutomationProperties.Name="What the statuses mean"/>
+                    <TextBlock Text="{DynamicResource t.language}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Button x:Name="HelpBtn" Style="{StaticResource Help}" Margin="6,0,0,0" AutomationProperties.Name="{DynamicResource t.help}"/>
                   </StackPanel>
                 </DockPanel>
-                <ComboBox x:Name="LangBox" ItemTemplate="{StaticResource LangRow}" AutomationProperties.Name="Language"/>
+                <ComboBox x:Name="LangBox" ItemTemplate="{StaticResource LangRow}" AutomationProperties.Name="{DynamicResource t.language}"/>
                 <TextBlock x:Name="Info" FontSize="14" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
               </StackPanel>
             </DockPanel>
             <StackPanel x:Name="Empty" VerticalAlignment="Center" Visibility="Collapsed">
-              <TextBlock Text="No games found" FontSize="40" FontWeight="ExtraBold"/>
-              <TextBlock Text="Install a game with the EA app, then look again." FontSize="17" Margin="0,8,0,24"/>
+              <TextBlock Text="{DynamicResource t.nogames}" FontSize="40" FontWeight="ExtraBold"/>
+              <TextBlock Text="{DynamicResource t.nogames.text}" TextWrapping="Wrap" FontSize="17" Margin="0,8,0,24"/>
               <Button x:Name="RescanBtn" Style="{StaticResource Filled}" HorizontalAlignment="Left"/>
             </StackPanel>
           </Grid>
@@ -530,11 +581,70 @@
       <DockPanel x:Name="NewsPage" Grid.Column="1" Margin="32,24,16,0" Visibility="Collapsed">
         <DockPanel.RenderTransform><TranslateTransform/></DockPanel.RenderTransform>
         <DockPanel DockPanel.Dock="Top" Margin="0,0,16,16">
-          <TextBlock Text="What's new" FontSize="32" FontWeight="ExtraBold" VerticalAlignment="Center"/>
+          <TextBlock Text="{DynamicResource t.nav.news}" FontSize="32" FontWeight="ExtraBold" VerticalAlignment="Center"/>
         </DockPanel>
         <Rectangle DockPanel.Dock="Top" Height="2" Fill="{StaticResource Line}" Margin="0,0,16,0"/>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0"><StackPanel x:Name="News" Margin="0,24,0,24"/></ScrollViewer>
       </DockPanel>
+
+      <!-- Settings -->
+      <StackPanel x:Name="SettingsPage" Grid.Column="1" Margin="32,24,32,0" Visibility="Collapsed">
+        <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+        <TextBlock Text="{DynamicResource t.nav.settings}" FontSize="32" FontWeight="ExtraBold" Margin="0,0,0,16"/>
+        <Rectangle Height="2" Fill="{StaticResource Line}" Margin="0,0,0,24"/>
+        <TextBlock Text="{DynamicResource t.settings.language}" FontWeight="SemiBold"/>
+        <TextBlock Text="{DynamicResource t.settings.language.text}" FontSize="14" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,10"/>
+        <ComboBox x:Name="AppLangBox" ItemTemplate="{StaticResource AppLangRow}" MaxDropDownHeight="330" AutomationProperties.Name="{DynamicResource t.settings.language}"/>
+        <CheckBox x:Name="AutoCheck" Style="{StaticResource Switch}" Margin="0,30,0,0" AutomationProperties.Name="{DynamicResource t.settings.updates}" AutomationProperties.HelpText="{DynamicResource t.settings.updates.text}">
+          <StackPanel>
+            <TextBlock Text="{DynamicResource t.settings.updates}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock Text="{DynamicResource t.settings.updates.text}" FontSize="14" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+          </StackPanel>
+        </CheckBox>
+      </StackPanel>
+
+      <!-- About -->
+      <StackPanel x:Name="AboutPage" Grid.Column="1" Margin="32,24,32,0" Visibility="Collapsed">
+        <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+        <TextBlock Text="{DynamicResource t.nav.about}" FontSize="32" FontWeight="ExtraBold" Margin="0,0,0,16"/>
+        <Rectangle Height="2" Fill="{StaticResource Line}" Margin="0,0,0,24"/>
+        <DockPanel>
+          <Image Source="{StaticResource Mark}" Width="84" Height="84" VerticalAlignment="Top" Margin="0,2,22,0"/>
+          <StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="ElectronicTools" FontSize="24" FontWeight="ExtraBold"/>
+              <TextBlock x:Name="AboutVersion" Foreground="{StaticResource Muted}" VerticalAlignment="Bottom" Margin="12,0,0,3"/>
+            </StackPanel>
+            <TextBlock Text="{DynamicResource t.about.text}" TextWrapping="Wrap" LineHeight="22" Foreground="#E4E4E8" Margin="0,6,0,0"/>
+          </StackPanel>
+        </DockPanel>
+        <Border Background="{StaticResource Card}" CornerRadius="14" Padding="22,20" Margin="0,24,0,0">
+          <StackPanel>
+            <DockPanel x:Name="UpdateState" AutomationProperties.LiveSetting="Polite">
+              <Grid Width="30" Height="30" Margin="0,1,16,0" VerticalAlignment="Top">
+                <Ellipse x:Name="UpdateRing" Stroke="{StaticResource Amber}" StrokeThickness="2.6"/>
+                <Path x:Name="UpdateGlyph" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                <Path x:Name="UpdateSpin" Data="M15,4 A11,11 0 1 1 4,15" Stroke="{StaticResource Blue}" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5" Width="30" Height="30" Visibility="Collapsed"><Path.RenderTransform><RotateTransform/></Path.RenderTransform></Path>
+              </Grid>
+              <StackPanel>
+                <TextBlock x:Name="UpdateTitle" FontSize="17" FontWeight="ExtraBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="UpdateText" FontSize="14" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,3,0,0"/>
+              </StackPanel>
+            </DockPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+              <Button x:Name="UpdateBtn" Style="{StaticResource Filled}" Margin="0,0,12,0" Visibility="Collapsed"/>
+              <Button x:Name="CheckBtn" Style="{StaticResource Outline}"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <DockPanel Margin="0,22,0,0">
+          <Button x:Name="GitHubBtn" Style="{StaticResource Outline}" BorderBrush="{StaticResource Edge}"/>
+          <StackPanel Margin="20,0,0,0" VerticalAlignment="Center">
+            <TextBox x:Name="AboutLink" IsReadOnly="True" Background="Transparent" BorderThickness="0" Foreground="White" Padding="0" Margin="-2,0,0,0" FontWeight="SemiBold" FontSize="14" AutomationProperties.Name="GitHub"/>
+            <TextBlock Text="{DynamicResource t.about.legal}" FontSize="13" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+          </StackPanel>
+        </DockPanel>
+      </StackPanel>
 
       <!-- Welcome. On the first start it covers the side menu as well -->
       <Grid x:Name="Intro" Grid.Column="1" Panel.ZIndex="1" Visibility="Collapsed" Background="#1D2033" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Contained">
@@ -547,12 +657,30 @@
           </DockPanel>
           <StackPanel x:Name="IntroContent">
             <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
-            <Border x:Name="IntroPicture" Height="340" CornerRadius="16" Background="{StaticResource Side}"/>
+            <Grid>
+              <Border x:Name="IntroPicture" Height="340" CornerRadius="16" Background="{StaticResource Side}"/>
+              <Button x:Name="IntroLink" Style="{StaticResource Filled}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,24" Visibility="Collapsed"/>
+            </Grid>
             <TextBlock x:Name="IntroTitle" FontSize="32" FontWeight="ExtraBold" Margin="0,22,0,0"/>
             <TextBlock x:Name="IntroText" FontSize="16" LineHeight="24" TextWrapping="Wrap" Foreground="#E4E4E8" Margin="0,6,0,0"/>
           </StackPanel>
         </DockPanel>
       </Grid>
+    </Grid>
+
+    <!-- First start: the app's own language -->
+    <Grid x:Name="Picker" Grid.Row="1" Visibility="Collapsed" Background="#1D2033" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Contained">
+      <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+      <StackPanel VerticalAlignment="Center" Width="440" Margin="0,0,0,60">
+        <Image Source="{StaticResource Mark}" Width="76" Height="76"/>
+        <TextBlock Text="{DynamicResource t.pick}" FontSize="36" FontWeight="ExtraBold" TextAlignment="Center" Margin="0,18,0,0"/>
+        <TextBlock Text="{DynamicResource t.pick.text}" FontSize="16" Foreground="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,26"/>
+        <Grid>
+          <ComboBox x:Name="PickerBox" ItemTemplate="{StaticResource AppLangRow}" AutomationProperties.Name="{DynamicResource t.language}"/>
+          <TextBlock x:Name="PickerHint" Text="{DynamicResource t.language}" IsHitTestVisible="False" Foreground="{StaticResource Muted}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="20,0"/>
+        </Grid>
+        <Button x:Name="PickerNext" Style="{StaticResource Filled}" MinWidth="132" HorizontalAlignment="Center" Margin="0,24,0,0" Visibility="Hidden"/>
+      </StackPanel>
     </Grid>
 
     <!-- Pop-ups: question, progress, success and error share one card -->

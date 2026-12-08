@@ -1,0 +1,222 @@
+# English. The other files have the same keys.
+# {0}, {1}: values the app fills in. \n: new line. Text after "max" is the longest length that fits.
+
+# Title bar and menu
+unofficial = Unofficial
+minimize = Minimize
+close.window = Close
+nav.welcome = Welcome
+nav.language = Language
+nav.news = What's new
+nav.settings = Settings
+nav.about = About
+
+# Buttons (shown in capitals). max 22
+change = Change language
+undo = Undo last change
+undo.short = Undo
+rescan = Look again
+cancel = Cancel
+done = Done
+again = Try again
+close = Close
+back = Back
+next = Next
+skip = Skip
+start = Start
+later = Later
+update.now = Update now
+check = Check for updates
+github = Open GitHub
+page = Open the page
+see.news = See what's new
+
+# Language tool
+tab.switch = Switch
+tab.guide = How to use it
+tab.faq = FAQ
+game = Game
+language = Language
+help = What the statuses mean
+nogames = No games found
+nogames.text = Install a game with the EA app, then look again.
+# {0} game, {1} the language's own name, for example "Deutsch"
+is.set = {0} is set to {1}
+current = Current
+info.missing = This language needs files that aren't on your PC ({0}). This tool can't download them.
+info.current = This is the current language. Pick another one to change it.
+info.maybe = Your copy of the game has to include this language, and this tool can't check that. If the game refuses to start, click Undo last change.
+info.ready = The files for this language are on your PC. Some games also check that your copy includes it.
+
+# Status of a language: name, explanation, and a count like "2 ready"
+ready = Ready
+ready.text = The files are on your PC, so you can switch. Some games still check that your copy includes the language.
+ready.count = {0} ready
+maybe = Might work
+maybe.text = This is a newer game, and the tool can't check your copy. Try it. If the game refuses, click Undo last change. It stays on "Might work" even when it works.
+maybe.count = {0} might work
+missing = Not on this PC
+missing.text = The language's files are missing. To get them, reinstall the game in the EA app and pick that language. If it isn't offered, your copy doesn't include it: ask EA support or the shop.
+missing.count = {0} not on this PC
+
+# EA app status, bottom left. max 20 each
+status.game = Game is running
+status.game.text = Close it to continue
+status.open = EA app is open
+status.open.text = Exit it to continue
+status.closed = EA app is closed
+status.closed.text = Ready to change
+
+# Changing a language
+ask.change = Change {0} to {1}?
+ask.change.text = Let any downloads in the EA app finish first. Your saves and game files stay as they are. Your other EA games may also go back to the language saved in Windows.
+work.change = Changing to {0}
+work.text = Keep this window open. It only takes a moment.
+fail.change = The language wasn't changed
+good.change = {0} is set to {1}
+good.change.text = Open the EA app and press Play.\n\nIf it says Download, don't click it. If the game says you aren't entitled to this language, your copy doesn't include it, and this tool can't change that. Either way, exit the EA app and click Undo last change here.
+ask.undo = Set {0} back to {1}?
+# {0} date and time
+ask.undo.text = This undoes the change from {0}. Let any downloads in the EA app finish first.
+work.undo = Going back to {0}
+fail.undo = The change wasn't undone
+good.undo = {0} is back to {1}
+good.undo.text = You can open the EA app again.
+wait.game = Close your game first
+wait.game.text = {0} is still running. Save and quit the game first. This continues by itself once it's closed.
+wait.ea = Exit the EA app first
+wait.ea.text = Open its menu in the top-left corner and choose Exit at the bottom. Closing the window isn't enough. This continues by itself once it's closed.
+step.count = {0} of {1}
+step.check = Checking that everything is closed
+step.service = Stopping the EA background service
+step.backup = Saving a backup
+step.write = Saving the new language
+step.restore = Putting the old language back
+step.reset = Resetting the EA app's saved language
+
+# Errors
+error.unlisted = This game doesn't list that language.
+error.same = The game is already set to that language.
+error.missing = The files for that language aren't on this PC.
+error.nodata = The EA app's data folder wasn't found. Open the EA app once, sign in, exit it and try again.
+error.backup = The backup didn't match. Nothing was changed.
+error.nothing = There is nothing to undo.
+error.damaged = The backup is damaged. Nothing was changed.
+error.folder = The backup folder isn't safe to use:\n{0}\nDelete it and try again.
+error.game = {0} is still running. Save and quit the game first.
+error.ea = The EA app is still running. Closing its window isn't enough.
+error.service = Couldn't stop the EA background service. Is the EA app installed?\n\nNothing was changed.
+error.stuck = The EA background service didn't stop. Restart your PC and try again.\n\nNothing was changed.
+error.close = The EA app didn't close completely. Restart your PC and try again.\n\nNothing was changed.
+error.crash = Something went wrong: {0}
+
+# The five steps: title and text
+guide.1 = Close your game
+guide.1.text = Save first, then quit the game. If the EA app is downloading something, let it finish.
+guide.2 = Exit the EA app
+guide.2.text = Open the menu in the top-left corner and choose Exit at the bottom. Closing the window isn't enough.
+guide.3 = Check next to the clock
+guide.3.text = Click the small arrow. If the EA icon is still there, right-click it and choose Exit.
+guide.4 = Change the language
+guide.4.text = Open ElectronicTools. Windows asks for permission: if it isn't your PC, ask the owner first. Then pick your game and language and click Change language.
+guide.5 = Press Play in the EA app
+guide.5.text = If it says Download, or the game says you aren't entitled to this language, stop. Exit the EA app again and click Undo last change.
+
+# Words inside the animated pictures. Exit and Play: exactly as the EA app writes them in this language. max 14
+scene.game = Your game
+scene.exit = Exit
+# Exit in the menu of the EA icon next to the clock
+scene.exit.clock = Exit
+scene.right = Right-click
+scene.play = Play
+scene.new = New game
+scene.continue = Continue
+scene.settings = Settings
+
+# Welcome slides: title (max 34) and text (max 210)
+intro.1 = Welcome to ElectronicTools
+intro.1.text = Small, free tools for your EA games. A fan project, not made by EA.
+intro.2 = Change your game's language
+intro.2.text = Pick a game and a language, and the tool does the rest. It's made for games that the EA app gives you in one language only.
+intro.3 = What it can't do
+intro.3.text = It can't download a language or add one to your copy of the game. Each language shows whether it's ready, and some games still refuse.
+intro.4 = You can undo it
+intro.4.text = Undo last change brings the old language back. Your saves and game files stay as they are.
+intro.5 = Open for everyone
+intro.5.text = The code is open: anyone can check what the app does, suggest ideas or help build it. You'll find the project on GitHub.
+
+# First start: choosing the app's language
+pick = Choose your language
+pick.text = You can change it later in Settings.
+
+# Settings
+settings.language = App language
+settings.language.text = Only for ElectronicTools. Your games keep theirs.
+settings.updates = Look for updates when the app opens
+settings.updates.text = The app asks GitHub for the newest version. It sends nothing about you or your games.
+
+# About
+about.text = Small, free tools for games from the EA app. The first one gives a game its language back. More will follow, and ideas are welcome on GitHub.
+about.legal = An unofficial fan project. Not made, approved or supported by Electronic Arts. Free and open source (MIT licence).
+version = Version {0}
+
+# Looking for updates
+update.never = Not checked yet
+update.never.text = Click the button to look for a new version.
+update.checking = Looking for a new version
+update.checking.text = This only takes a moment.
+update.newest = You have the newest version
+# {0} time, for example 18:30
+update.newest.text = Checked at {0}.
+update.found = Version {0} is here
+update.found.text = You have version {0}.
+update.installed = Version {0} is installed
+update.installed.text = Close the app and open it again to use it.
+update.offline = No connection to GitHub
+update.offline.text = Check your internet connection and try again. Some networks block GitHub.
+update.trouble = GitHub has a problem
+update.trouble.text = Try again in a few minutes.
+update.insecure = No secure connection
+update.insecure.text = Check the date and time on your PC. Public Wi-Fi, an antivirus or a school network can also block it.
+update.strange = That wasn't the real update page
+update.strange.text = The answer was ignored. If you use public Wi-Fi, sign in with your browser first.
+
+# Installing an update
+offer.text = You have version {0}. The update takes less than a minute, and your settings stay.
+install = Updating to version {0}
+install.text = You can keep playing. Nothing is changed until the new version has been checked.
+install.download = Downloading
+install.try = Checking the new version
+install.replace = Replacing the old version
+install.done = The app now closes and opens again. Windows asks for permission, as always.
+install.good = You now have version {0}
+install.good.text = The update worked.
+install.fail = The update didn't work
+install.offline = The connection was lost, so nothing was changed. Check your internet connection and try again.
+install.broken = The download was damaged, so nothing was changed. Try again.
+install.start = The new version doesn't run on this PC, so nothing was changed. You still have the old one. Your antivirus may have stopped it.
+install.blocked = The old version couldn't be replaced here, so nothing was changed. You can download the new one from our page.
+link.fail = The page didn't open
+link.fail.text = Type this address into your browser:\n{0}
+
+# What's new
+news.mine = You have this one
+# Dates: d day, MMMM month, yyyy year, HH:mm time. Other words go in ' '
+date = d MMMM yyyy
+date.time = d MMMM, HH:mm
+
+# Questions and answers
+faq.1 = The game says I'm "not entitled" to this language
+faq.1.text = Your copy of the game doesn't include that language, and this tool can't change that. Exit the EA app, pick the game here and click Undo last change. Then ask EA support, or the shop you bought it from, whether they can add it.
+faq.2 = The EA app says Download instead of Play
+faq.2.text = Don't click Download. Exit the EA app, pick the game here and click Undo last change.
+faq.3 = My language says "Not on this PC"
+faq.3.text = Its files aren't installed, and this tool can't download them. Reinstall the game in the EA app and pick that language. If it isn't offered, your copy doesn't include it.
+faq.4 = The game still starts in the old language
+faq.4.text = Make sure you exited the EA app, not just closed its window. If the right language is already marked Current, change to another one and then straight back. Repairing, updating or reinstalling a game can also change it back.
+faq.5 = My game isn't in the list
+faq.5.text = The tool only finds games that were installed with the EA app and that save their language in Windows. Let the installation finish, then close this app and open it again.
+faq.6 = "The EA background service didn't stop"
+faq.6.text = Restart your PC and try again before you open the EA app.
+faq.7 = Windows warns me about this app
+faq.7.text = It isn't signed, so Windows can't tell who made it. Only use a copy from the original page, and leave your antivirus on. If it isn't your PC, ask the owner first.

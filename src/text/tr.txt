@@ -1,0 +1,234 @@
+# Turkish. The other files have the same keys.
+# {0}, {1}: values the app fills in. \n: new line. Text after "max" is the longest length that fits.
+
+# Title bar and menu
+unofficial = Resmi değil
+minimize = Küçült
+close.window = Kapat
+nav.welcome = Hoş geldin
+nav.language = Dil
+nav.news = Yenilikler
+nav.settings = Ayarlar
+nav.about = Hakkında
+
+# Buttons (shown in capitals). max 22
+change = Dili değiştir
+undo = Değişikliği geri al
+undo.short = Geri al
+rescan = Tekrar ara
+cancel = İptal
+done = Tamam
+again = Tekrar dene
+close = Kapat
+back = Geri
+next = İleri
+skip = Atla
+start = Başla
+later = Daha sonra
+update.now = Şimdi güncelle
+check = Güncelleme ara
+github = GitHub'ı aç
+page = Sayfayı aç
+see.news = Yenilikleri gör
+
+# Language tool
+tab.switch = Değiştir
+tab.guide = Nasıl kullanılır
+tab.faq = Sorular
+game = Oyun
+language = Dil
+help = Durumların anlamı
+nogames = Oyun bulunamadı
+nogames.text = EA app ile bir oyun yükle, sonra "Tekrar ara" düğmesine tıkla.
+# {0} game, {1} the language's own name, for example "Deutsch"
+is.set = {0} oyun dili: {1}
+current = Şu anki dil
+info.missing = Bu dil için gereken dosyalar PC'nde yok ({0}). Bu araç onları indiremez.
+info.current = Oyun şu an bu dilde. Değiştirmek için başka bir dil seç.
+info.maybe = Sendeki oyun kopyasında bu dilin olması gerekiyor, ama bu araç bunu kontrol edemez. Oyun açılmazsa "Değişikliği geri al" düğmesine tıkla.
+info.ready = Bu dilin dosyaları PC'nde var. Bazı oyunlar, sendeki kopyada bu dil var mı diye de bakar.
+
+# Status of a language: name, explanation, and a count like "2 ready"
+ready = Hazır
+ready.text = Dosyalar PC'nde, yani bu dile geçebilirsin. Yine de bazı oyunlar, sendeki kopyada bu dil var mı diye bakar.
+ready.count = Hazır: {0}
+maybe = Belki çalışır
+maybe.text = Bu daha yeni bir oyun ve araç sendeki kopyayı kontrol edemiyor. Bir dene. Oyun kabul etmezse "Değişikliği geri al" düğmesine tıkla. Dil çalışsa bile burada hep "Belki çalışır" yazar.
+maybe.count = Belki çalışır: {0}
+missing = Bu PC'de yok
+missing.text = Dilin dosyaları eksik. Onları almak için oyunu EA app'te yeniden yükle ve o dili seç. O dil listede çıkmıyorsa sendeki kopyada yok demektir: EA desteğine ya da mağazaya sor.
+missing.count = Bu PC'de yok: {0}
+
+# EA app status, bottom left. max 20 each
+status.game = Oyun açık
+status.game.text = Devam için kapat
+status.open = EA app açık
+status.open.text = Devam için çık
+status.closed = EA app kapalı
+status.closed.text = Değiştirmeye hazır
+
+# Changing a language
+ask.change = {0} oyun dili {1} olsun mu?
+ask.change.text = Önce EA app'teki indirmelerin bitmesini bekle. Oyun kayıtların ve oyun dosyaların olduğu gibi kalır. Diğer EA oyunların da Windows'ta kayıtlı olan dile dönebilir.
+work.change = Dil değişiyor: {0}
+work.text = Bu pencereyi kapatma. Hemen biter.
+fail.change = Dil değiştirilemedi
+good.change = {0} oyun dili artık {1}
+good.change.text = EA app'i aç ve "Oyna" düğmesine tıkla.\n\n"İndir" yazıyorsa ona tıklama. Oyun, bu dili kullanma hakkın olmadığını ("not entitled") söylüyorsa sendeki kopyada bu dil yok demektir ve bu araç bunu değiştiremez. İki durumda da EA app'ten çık ve burada "Değişikliği geri al" düğmesine tıkla.
+ask.undo = {0} oyun dili yine {1} olsun mu?
+# {0} date and time
+ask.undo.text = Geri alınacak değişiklik: {0}. Önce EA app'teki indirmelerin bitmesini bekle.
+work.undo = Eski dile dönülüyor: {0}
+fail.undo = Değişiklik geri alınamadı
+good.undo = {0} oyun dili yine {1}
+good.undo.text = EA app'i tekrar açabilirsin.
+wait.game = Önce oyununu kapat
+wait.game.text = {0} hâlâ açık. Oyunu kaydet ve çık. Oyun kapanınca işlem kendiliğinden devam eder.
+wait.ea = Önce EA app'ten çık
+wait.ea.text = EA app'in sol üst köşedeki menüsünü aç ve en alttaki "Çıkış" seçeneğine tıkla ("Çıkış yap" değil). Pencereyi kapatmak yetmez. EA app kapanınca işlem kendiliğinden devam eder.
+step.count = {0} / {1}
+step.check = Her şey kapalı mı diye bakılıyor
+step.service = EA arka plan hizmeti durduruluyor
+step.backup = Yedek alınıyor
+step.write = Yeni dil kaydediliyor
+step.restore = Eski dil geri getiriliyor
+step.reset = EA app'te kayıtlı dil sıfırlanıyor
+
+# Errors
+error.unlisted = Bu oyunun listesinde o dil yok.
+error.same = Oyun zaten o dilde.
+error.missing = O dilin dosyaları bu PC'de yok.
+error.nodata = EA app'in veri klasörü bulunamadı. EA app'i bir kez aç, hesabına gir, sonra EA app'ten çık ve tekrar dene.
+error.backup = Yedek, asıl dosyayla aynı çıkmadı. Hiçbir şey değiştirilmedi.
+error.nothing = Geri alınacak bir şey yok.
+error.damaged = Yedek bozuk. Hiçbir şey değiştirilmedi.
+error.folder = Yedek klasörünü kullanmak güvenli değil:\n{0}\nBu klasörü sil ve tekrar dene.
+error.game = {0} hâlâ açık. Önce oyunu kaydet ve çık.
+error.ea = EA app hâlâ açık. Penceresini kapatmak yetmez.
+error.service = EA arka plan hizmeti durdurulamadı. EA app yüklü mü?\n\nHiçbir şey değiştirilmedi.
+error.stuck = EA arka plan hizmeti durmadı. PC'ni yeniden başlat ve tekrar dene.\n\nHiçbir şey değiştirilmedi.
+error.close = EA app tamamen kapanmadı. PC'ni yeniden başlat ve tekrar dene.\n\nHiçbir şey değiştirilmedi.
+error.crash = Bir şeyler ters gitti: {0}
+
+# The five steps: title and text
+guide.1 = Oyununu kapat
+guide.1.text = Önce oyunu kaydet, sonra çık. EA app bir şey indiriyorsa bitmesini bekle.
+guide.2 = EA app'ten çık
+guide.2.text = Sol üst köşedeki menüyü aç ve en alttaki "Çıkış" seçeneğine tıkla ("Çıkış yap" değil). Pencereyi kapatmak yetmez.
+guide.3 = Saatin yanına bak
+guide.3.text = Küçük oka tıkla. EA simgesi hâlâ oradaysa ona sağ tıkla ve "Çık" seçeneğini seç. Buradaki "Çıkış" seni hesabından çıkarır, ona tıklama.
+guide.4 = Dili değiştir
+guide.4.text = ElectronicTools'u aç. Windows izin ister: PC senin değilse önce sahibine sor. Sonra oyununu ve dilini seç, "Dili değiştir" düğmesine tıkla.
+guide.5 = EA app'te "Oyna" düğmesine bas
+guide.5.text = "İndir" yazıyorsa ya da oyun bu dili kullanma hakkın olmadığını söylüyorsa dur. EA app'ten tekrar çık ve "Değişikliği geri al" düğmesine tıkla.
+
+# Words inside the animated pictures. Exit and Play: exactly as the EA app writes them in this language. max 14
+scene.game = Senin oyunun
+scene.exit = Çıkış
+# Exit in the menu of the EA icon next to the clock
+scene.exit.clock = Çık
+scene.right = Sağ tıkla
+scene.play = Oyna
+scene.new = Yeni oyun
+scene.continue = Devam et
+scene.settings = Ayarlar
+
+# Welcome slides: title (max 34) and text (max 210)
+intro.1 = ElectronicTools'a hoş geldin
+intro.1.text = EA oyunların için küçük, ücretsiz araçlar. Bu bir hayran projesi, EA yapmadı.
+intro.2 = Oyununun dilini değiştir
+intro.2.text = Bir oyun ve bir dil seç, gerisini araç halleder. EA app'in sana tek dilde verdiği oyunlar için yapıldı.
+intro.3 = Neleri yapamaz?
+intro.3.text = Dil indiremez, sendeki oyun kopyasına yeni dil de ekleyemez. Her dilin yanında hazır olup olmadığı yazar, ama bazı oyunlar yine de kabul etmez.
+intro.4 = Geri alabilirsin
+intro.4.text = "Değişikliği geri al" düğmesi eski dili geri getirir. Oyun kayıtların ve oyun dosyaların olduğu gibi kalır.
+intro.5 = Herkese açık
+intro.5.text = Kodu açık: isteyen herkes uygulamanın ne yaptığına bakabilir, fikir verebilir ya da geliştirmeye yardım edebilir. Projeyi GitHub'da bulabilirsin.
+
+# First start: choosing the app's language
+pick = Dilini seç
+pick.text = Sonra Ayarlar bölümünden değiştirebilirsin.
+
+# Settings
+settings.language = Uygulama dili
+settings.language.text = Sadece ElectronicTools için. Oyunlarının dili aynı kalır.
+settings.updates = Uygulama açılınca güncelleme ara
+settings.updates.text = Uygulama, en yeni sürümü GitHub'a sorar. Seninle ya da oyunlarınla ilgili hiçbir şey göndermez.
+
+# About
+about.text = EA app oyunları için küçük, ücretsiz araçlar. İlki, bir oyuna dilini geri verir. Devamı gelecek, fikirlerini de GitHub'da bekliyoruz.
+about.legal = Resmi olmayan bir hayran projesi. Electronic Arts tarafından yapılmadı, onaylanmadı ve desteklenmiyor. Ücretsiz ve açık kaynaklı (MIT lisansı).
+version = Sürüm {0}
+
+# Looking for updates
+update.never = Henüz bakılmadı
+update.never.text = Yeni sürüm aramak için düğmeye tıkla.
+update.checking = Yeni sürüm aranıyor
+update.checking.text = Hemen biter.
+update.newest = En yeni sürüm sende
+# {0} time, for example 18:30
+update.newest.text = Son kontrol: {0}.
+update.found = {0} sürümü çıktı
+update.found.text = Sendeki sürüm: {0}.
+update.installed = {0} sürümü yüklendi
+update.installed.text = Kullanmak için uygulamayı kapatıp yeniden aç.
+update.offline = GitHub'a bağlanılamadı
+update.offline.text = İnternet bağlantını kontrol et ve tekrar dene. Bazı ağlar GitHub'ı engeller.
+update.trouble = GitHub'da bir sorun var
+update.trouble.text = Birkaç dakika sonra tekrar dene.
+update.insecure = Güvenli bağlantı yok
+update.insecure.text = PC'nin tarihi ve saati doğru mu, bir bak. Herkese açık Wi-Fi, antivirüs ya da okul ağı da bağlantıyı engelleyebilir.
+update.strange = Bu, gerçek güncelleme sayfası değildi
+update.strange.text = Gelen cevabı yok saydık. Herkese açık Wi-Fi kullanıyorsan önce tarayıcından ağa giriş yap.
+
+# Installing an update
+offer.text = Sendeki sürüm: {0}. Güncelleme bir dakikadan kısa sürer, ayarların da aynı kalır.
+install = Yeni sürüme geçiliyor: {0}
+install.text = Oynamaya devam edebilirsin. Yeni sürüm kontrol edilmeden hiçbir şey değiştirilmez.
+install.download = İndiriliyor
+install.try = Yeni sürüm kontrol ediliyor
+install.replace = Eski sürümün yerine yenisi konuyor
+install.done = Uygulama şimdi kapanıp yeniden açılacak. Windows her zamanki gibi izin ister.
+install.good = Artık {0} sürümü sende
+install.good.text = Güncelleme başarılı.
+install.fail = Güncelleme olmadı
+install.offline = Bağlantı koptu, bu yüzden hiçbir şey değiştirilmedi. İnternet bağlantını kontrol et ve tekrar dene.
+install.broken = İndirilen dosya bozuk çıktı, bu yüzden hiçbir şey değiştirilmedi. Tekrar dene.
+install.start = Yeni sürüm bu PC'de çalışmıyor, bu yüzden hiçbir şey değiştirilmedi. Eski sürüm hâlâ sende. Yenisini antivirüsün durdurmuş olabilir.
+install.blocked = Buradaki eski sürümün yerine yenisi konamadı, bu yüzden hiçbir şey değiştirilmedi. Yeni sürümü sayfamızdan indirebilirsin.
+link.fail = Sayfa açılmadı
+link.fail.text = Bu adresi tarayıcına yaz:\n{0}
+
+# What's new
+news.mine = Sendeki sürüm
+# Dates: d day, MMMM month, yyyy year, HH:mm time. Other words go in ' '
+date = d MMMM yyyy
+date.time = d MMMM, HH:mm
+
+# Questions and answers
+faq.1 = Oyun "not entitled" diyor: bu dil için hakkım yokmuş
+faq.1.text = Sendeki oyun kopyasında o dil yok ve bu araç bunu değiştiremez. EA app'ten çık, burada oyunu seç ve "Değişikliği geri al" düğmesine tıkla. Sonra EA desteğine ya da oyunu aldığın mağazaya, bu dili ekleyebilirler mi diye sor.
+faq.2 = EA app'te "Oyna" yerine "İndir" yazıyor
+faq.2.text = "İndir" düğmesine tıklama. EA app'ten çık, burada oyunu seç ve "Değişikliği geri al" düğmesine tıkla.
+faq.3 = Dilimin yanında "Bu PC'de yok" yazıyor
+faq.3.text = Dosyaları yüklü değil ve bu araç onları indiremez. Oyunu EA app'te yeniden yükle ve o dili seç. O dil listede çıkmıyorsa sendeki kopyada yok demektir.
+faq.4 = Oyun hâlâ eski dilde açılıyor
+faq.4.text = EA app'ten gerçekten çıktığından emin ol, sadece pencereyi kapatmak yetmez. Doğru dilin yanında zaten "Şu anki dil" yazıyorsa başka bir dile geç, sonra hemen geri dön. Oyunu onarmak, güncellemek ya da yeniden yüklemek de eski dili geri getirebilir.
+faq.5 = Oyunum listede yok
+faq.5.text = Araç sadece EA app ile yüklenen ve dilini Windows'a kaydeden oyunları bulur. Yüklemenin bitmesini bekle, sonra bu uygulamayı kapatıp yeniden aç.
+faq.6 = "EA arka plan hizmeti durmadı"
+faq.6.text = PC'ni yeniden başlat ve EA app'i açmadan önce tekrar dene.
+faq.7 = Windows bu uygulama için beni uyarıyor
+faq.7.text = Uygulama imzalı değil, bu yüzden Windows onu kimin yaptığını bilemiyor. Uygulamayı sadece orijinal sayfasından indir ve antivirüsünü açık bırak. PC senin değilse önce sahibine sor.
+
+# What's new, one line per version, points separated by \n
+news.2.6 = Uygulama on dil konuşuyor. Dilini ilk açılışta ya da sonra Ayarlar bölümünde seç.\nUygulama yeni sürümleri arıyor ve kendini güncelleyebiliyor. İstediğin zaman yeni "Hakkında" sayfasından kontrol et.\n"Hoş geldin" sayfasındaki yeni slayt, projeyi GitHub'da nerede bulacağını gösteriyor.\nÇift tıklamak ya da çok hızlı tıklamak artık uygulamayı şaşırtmıyor.
+news.2.5 = "Hoş geldin" sayfasındaki logo artık sıvı gibi oluşuyor: bir çizgi akıp E harfine dönüşüyor.\nListeler artık tam kendi kutularının altında açılıyor.\nElectronicTools açık kaynaklı. Fikirlerini GitHub'da bekliyoruz (tarasenkofedor/electronictools).
+news.2.4 = "Hoş geldin" sayfası artık logonun doğuşunu gösteriyor: tek bir ışık çizgisi açılıp E oluyor.
+news.2.3 = Yeni logo: prizma gibi çalışan bir E. Beyaz ışık giriyor, üç renk çıkıyor.
+news.2.2 = Yeni logo: üç yarığı E harfi oluşturan bir maske.\n"Şu anki dil" etiketi, oyunun hangi dilde olduğunu gösteriyor.\nArtık bir dili yine aynı dille değiştiremezsin.\nAdımların altında "Geri" ve "İleri" düğmeleri var.
+news.2.1 = Yeni logo: şimşekli bir alet çantası.\nTanıtımı yeniden oynatan bir "Hoş geldin" sayfası.
+news.2.0 = Yeni isim: ElectronicTools. Dil aracından sonra başka araçlar da gelebilir.\nAdımlar artık hareketli.\nİlk açılışta kısa bir tanıtım.\nDillerin yanında bayraklar.\n"Dil" yazısının yanındaki "i", her durumu ve "Hazır" durumuna nasıl geçileceğini anlatıyor.\nDil aracı için sorular ve cevaplar, bir de bu sayfa.\nDeğişiklikten önceki soru yeni bir görünüme kavuştu.
+news.1.1 = Geri alma artık seçtiğin oyuna ait, yani birden fazla oyun birbirine karışmıyor.\nDaha yeni oyunlar: bir dilin dosyaları eksikse uygulama bunu fark ediyor.\nUygulama "not entitled" hatasını açıklıyor: sendeki kopyada o dilin olması gerekiyor.
+news.1.0 = Yeni tasarım: özel listeler, pencereler ve bir ilerleme çubuğu.\nEA app ya da bir oyun hâlâ açık mı, anında gösteriyor.\nAdım adım resimler.
+news.0.9 = İlk sürüm: oyunun dilini değiştirir, istersen geri alır.

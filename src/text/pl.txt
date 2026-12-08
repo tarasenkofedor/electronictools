@@ -1,0 +1,234 @@
+# Polish
+# {0}, {1}: values the app fills in. \n: new line. Text after "max" is the longest length that fits.
+
+# Title bar and menu
+unofficial = Nieoficjalne
+minimize = Minimalizuj
+close.window = Zamknij
+nav.welcome = Na start
+nav.language = Język
+nav.news = Co nowego
+nav.settings = Ustawienia
+nav.about = O programie
+
+# Buttons (shown in capitals). max 22
+change = Zmień język
+undo = Cofnij zmianę
+undo.short = Cofnij
+rescan = Szukaj ponownie
+cancel = Anuluj
+done = Gotowe
+again = Jeszcze raz
+close = Zamknij
+back = Wstecz
+next = Dalej
+skip = Pomiń
+start = Zaczynamy
+later = Później
+update.now = Aktualizuj
+check = Szukaj aktualizacji
+github = Otwórz GitHub
+page = Otwórz stronę
+see.news = Co nowego?
+
+# Language tool
+tab.switch = Zmiana języka
+tab.guide = Jak to zrobić
+tab.faq = Pytania
+game = Gra
+language = Język
+help = Co oznaczają statusy
+nogames = Nie znaleziono gier
+nogames.text = Zainstaluj grę w EA app i kliknij „Szukaj ponownie”.
+# {0} game, {1} the language's own name, for example "Deutsch"
+is.set = Język gry {0}: {1}
+current = Teraz
+info.missing = Na Twoim komputerze brakuje plików tego języka ({0}). Ten program nie może ich pobrać.
+info.current = Gra ma już ustawiony ten język. Żeby go zmienić, wybierz inny.
+info.maybe = Twoja kopia gry musi zawierać ten język, a program nie może tego sprawdzić. Jeśli gra nie chce się włączyć, kliknij „Cofnij zmianę”.
+info.ready = Pliki tego języka są na Twoim komputerze. Niektóre gry sprawdzają jeszcze, czy Twoja kopia go zawiera.
+
+# Status of a language: name, explanation, and a count like "2 ready"
+ready = Gotowy
+ready.text = Pliki są na komputerze, więc możesz zmienić język. Niektóre gry sprawdzają jeszcze, czy Twoja kopia go zawiera.
+ready.count = Gotowe: {0}
+maybe = Może zadziała
+maybe.text = To nowsza gra i program nie może sprawdzić Twojej kopii. Spróbuj! Jeśli gra nie chce się włączyć, kliknij „Cofnij zmianę”. Status „Może zadziała” zostaje, nawet gdy wszystko działa.
+maybe.count = Może zadziała: {0}
+missing = Brak na PC
+missing.text = Brakuje plików tego języka. Żeby je mieć, zainstaluj grę od nowa w EA app i wybierz ten język. Jeśli nie ma go na liście, Twoja kopia go nie zawiera: zapytaj w pomocy EA albo w sklepie.
+missing.count = Brak na PC: {0}
+
+# EA app status, bottom left. max 20 each
+status.game = Gra jest włączona
+status.game.text = Najpierw ją zamknij
+status.open = EA app działa
+status.open.text = Wyjdź z aplikacji
+status.closed = EA app zamknięta
+status.closed.text = Możesz zmienić język
+
+# Changing a language
+ask.change = Nowy język gry {0}: {1}. Zmieniamy?
+ask.change.text = Jeśli EA app coś pobiera, najpierw poczekaj, aż skończy. Twoje zapisy i pliki gry zostają bez zmian. Inne Twoje gry EA też mogą wrócić do języka zapisanego w Windows.
+work.change = Ustawiamy język: {0}
+work.text = Nie zamykaj tego okna. To tylko chwila.
+fail.change = Język się nie zmienił
+good.change = Język gry {0}: {1}
+good.change.text = Otwórz EA app i kliknij „Graj”.\n\nJeśli widzisz tam „Pobierz”, nie klikaj. Jeśli gra pisze, że nie masz uprawnień do tego języka („not entitled”), Twoja kopia go nie zawiera i ten program nie może tego zmienić. W obu przypadkach wyjdź z EA app i kliknij tutaj „Cofnij zmianę”.
+ask.undo = Poprzedni język gry {0}: {1}. Wracamy?
+# {0} date and time
+ask.undo.text = Cofniemy zmianę z {0}. Jeśli EA app coś pobiera, najpierw poczekaj, aż skończy.
+work.undo = Przywracamy język: {0}
+fail.undo = Nie udało się cofnąć zmiany
+good.undo = Język gry {0} to znowu {1}
+good.undo.text = Możesz znowu otworzyć EA app.
+wait.game = Najpierw zamknij grę
+wait.game.text = Gra {0} jest jeszcze włączona. Zapisz postęp i wyjdź z gry. Potem wszystko ruszy samo.
+wait.ea = Najpierw wyjdź z EA app
+wait.ea.text = Otwórz tam menu w lewym górnym rogu i wybierz na samym dole „Wyjdź”. Samo zamknięcie okna nie wystarczy. Potem wszystko ruszy samo.
+step.count = {0} z {1}
+step.check = Sprawdzamy, czy wszystko jest zamknięte
+step.service = Zatrzymujemy usługę EA w tle
+step.backup = Robimy kopię zapasową
+step.write = Zapisujemy nowy język
+step.restore = Przywracamy poprzedni język
+step.reset = Resetujemy język zapisany w EA app
+
+# Errors
+error.unlisted = Ta gra nie ma takiego języka na liście.
+error.same = Gra ma już ustawiony ten język.
+error.missing = Na tym komputerze nie ma plików tego języka.
+error.nodata = Nie znaleziono folderu z danymi EA app. Otwórz EA app, zaloguj się, potem zamknij ją przez „Wyjdź” i spróbuj jeszcze raz.
+error.backup = Kopia zapasowa się nie zgadza. Nic się nie zmieniło.
+error.nothing = Nie ma czego cofać.
+error.damaged = Kopia zapasowa jest uszkodzona. Nic się nie zmieniło.
+error.folder = Folder z kopiami zapasowymi nie jest bezpieczny:\n{0}\nUsuń go i spróbuj jeszcze raz.
+error.game = Gra {0} jest jeszcze włączona. Najpierw zapisz postęp i wyjdź z gry.
+error.ea = EA app jeszcze działa. Samo zamknięcie okna nie wystarczy.
+error.service = Nie udało się zatrzymać usługi EA w tle. Czy EA app na pewno jest na tym komputerze?\n\nNic się nie zmieniło.
+error.stuck = Usługa EA w tle się nie zatrzymała. Uruchom komputer ponownie i spróbuj jeszcze raz.\n\nNic się nie zmieniło.
+error.close = EA app nie zamknęła się do końca. Uruchom komputer ponownie i spróbuj jeszcze raz.\n\nNic się nie zmieniło.
+error.crash = Coś poszło nie tak: {0}
+
+# The five steps: title and text
+guide.1 = Zamknij grę
+guide.1.text = Najpierw zapisz postęp, potem wyjdź z gry. Jeśli EA app coś pobiera, poczekaj, aż skończy.
+guide.2 = Wyjdź z EA app
+guide.2.text = Otwórz menu w lewym górnym rogu i wybierz na samym dole „Wyjdź”. Samo zamknięcie okna nie wystarczy.
+guide.3 = Sprawdź obok zegara
+guide.3.text = Kliknij małą strzałkę. Jeśli ikona EA nadal tam jest, kliknij ją prawym przyciskiem myszy i wybierz „Wyjście”.
+guide.4 = Zmień język
+guide.4.text = Otwórz ElectronicTools. Windows zapyta o zgodę: jeśli to nie Twój komputer, najpierw zapytaj właściciela. Potem wybierz grę i język, a na koniec kliknij „Zmień język”.
+guide.5 = Kliknij „Graj” w EA app
+guide.5.text = Widzisz „Pobierz” albo gra pisze, że nie masz uprawnień do tego języka? Stop! Jeszcze raz wyjdź z EA app i kliknij „Cofnij zmianę”.
+
+# Words inside the animated pictures. Exit and Play: exactly as the EA app writes them in this language. max 14
+scene.game = Twoja gra
+scene.exit = Wyjdź
+# Exit in the menu of the EA icon next to the clock
+scene.exit.clock = Wyjście
+scene.right = Prawy przycisk
+scene.play = Graj
+scene.new = Nowa gra
+scene.continue = Kontynuuj
+scene.settings = Ustawienia
+
+# Welcome slides: title (max 34) and text (max 210)
+intro.1 = Cześć! Tu ElectronicTools
+intro.1.text = Małe, darmowe narzędzia do Twoich gier EA. To projekt fanów, a nie firmy EA.
+intro.2 = Zmień język gry
+intro.2.text = Wybierz grę i język, a program zrobi resztę. Jest dla tych gier, które EA app daje Ci tylko w jednym języku.
+intro.3 = Czego program nie potrafi
+intro.3.text = Nie może pobrać języka ani dodać go do Twojej kopii gry. Przy każdym języku widać, czy jest gotowy, ale niektóre gry i tak go nie przyjmą.
+intro.4 = Możesz to cofnąć
+intro.4.text = Przycisk „Cofnij zmianę” przywraca poprzedni język. Twoje zapisy i pliki gry zostają bez zmian.
+intro.5 = Otwarte dla wszystkich
+intro.5.text = Kod jest otwarty: każdy może sprawdzić, co robi program, podsunąć pomysł albo pomóc go tworzyć. Projekt znajdziesz na GitHubie.
+
+# First start: choosing the app's language
+pick = Wybierz swój język
+pick.text = Potem możesz go zmienić w ustawieniach.
+
+# Settings
+settings.language = Język programu
+settings.language.text = Tylko dla ElectronicTools. Język gier się nie zmieni.
+settings.updates = Szukaj aktualizacji przy starcie
+settings.updates.text = Program pyta GitHuba o najnowszą wersję. Nie wysyła niczego o Tobie ani o Twoich grach.
+
+# About
+about.text = Małe, darmowe narzędzia do gier z EA app. Pierwsze przywraca grze właściwy język. Będą kolejne, a pomysły możesz podsuwać na GitHubie.
+about.legal = Nieoficjalny projekt fanowski. Firma Electronic Arts go nie stworzyła, nie zatwierdziła i nie wspiera. Darmowy, z otwartym kodem (licencja MIT).
+version = Wersja {0}
+
+# Looking for updates
+update.never = Jeszcze nie sprawdzono
+update.never.text = Kliknij przycisk, żeby poszukać nowej wersji.
+update.checking = Szukamy nowej wersji
+update.checking.text = To tylko chwila.
+update.newest = Masz najnowszą wersję
+# {0} time, for example 18:30
+update.newest.text = Sprawdzono o {0}.
+update.found = Jest już wersja {0}
+update.found.text = Masz wersję {0}.
+update.installed = Wersja {0} jest zainstalowana
+update.installed.text = Zamknij program i otwórz go znowu, żeby używać nowej wersji.
+update.offline = Brak połączenia z GitHubem
+update.offline.text = Sprawdź internet i spróbuj jeszcze raz. Niektóre sieci blokują GitHuba.
+update.trouble = GitHub ma jakiś problem
+update.trouble.text = Spróbuj jeszcze raz za kilka minut.
+update.insecure = Brak bezpiecznego połączenia
+update.insecure.text = Sprawdź datę i godzinę na komputerze. Przeszkadzać może też publiczne Wi-Fi, antywirus albo szkolna sieć.
+update.strange = To nie była prawdziwa strona aktualizacji
+update.strange.text = Program zignorował jej odpowiedź. Jeśli korzystasz z publicznego Wi-Fi, najpierw zaloguj się do sieci w przeglądarce.
+
+# Installing an update
+offer.text = Masz wersję {0}. Aktualizacja zajmie mniej niż minutę, a ustawienia zostaną.
+install = Aktualizujemy do wersji {0}
+install.text = Możesz grać dalej. Nic się nie zmieni, dopóki nie sprawdzimy nowej wersji.
+install.download = Pobieramy
+install.try = Sprawdzamy nową wersję
+install.replace = Podmieniamy starą wersję
+install.done = Program zaraz się zamknie i otworzy ponownie. Windows jak zawsze zapyta o zgodę.
+install.good = Masz teraz wersję {0}
+install.good.text = Aktualizacja się udała!
+install.fail = Aktualizacja się nie udała
+install.offline = Połączenie się urwało, więc nic się nie zmieniło. Sprawdź internet i spróbuj jeszcze raz.
+install.broken = Pobrany plik był uszkodzony, więc nic się nie zmieniło. Spróbuj jeszcze raz.
+install.start = Nowa wersja nie działa na tym komputerze, więc nic się nie zmieniło. Nadal masz starą. Może nową zatrzymał antywirus.
+install.blocked = Nie udało się tu podmienić starej wersji, więc nic się nie zmieniło. Nową możesz pobrać z naszej strony.
+link.fail = Strona się nie otworzyła
+link.fail.text = Wpisz ten adres w przeglądarce:\n{0}
+
+# What's new
+news.mine = Twoja wersja
+# Dates: d day, MMMM month, yyyy year, HH:mm time. Other words go in ' '
+date = d MMMM yyyy
+date.time = d MMMM, HH:mm
+
+# Questions and answers
+faq.1 = Gra pisze „not entitled”: brak uprawnień do języka
+faq.1.text = Twoja kopia gry nie zawiera tego języka i ten program nie może tego zmienić. Wyjdź z EA app, wybierz tutaj grę i kliknij „Cofnij zmianę”. Potem zapytaj w pomocy EA albo w sklepie, z którego masz grę, czy mogą go dodać.
+faq.2 = W EA app jest „Pobierz” zamiast „Graj”
+faq.2.text = Nie klikaj „Pobierz”. Wyjdź z EA app, wybierz tutaj grę i kliknij „Cofnij zmianę”.
+faq.3 = Mój język ma status „Brak na PC”
+faq.3.text = Jego pliki nie są zainstalowane, a ten program nie może ich pobrać. Zainstaluj grę od nowa w EA app i wybierz ten język. Jeśli nie ma go na liście, Twoja kopia go nie zawiera.
+faq.4 = Gra nadal włącza się w starym języku
+faq.4.text = Sprawdź, czy EA app jest zamknięta przez „Wyjdź”, a nie tylko krzyżykiem. Jeśli właściwy język ma już znaczek „Teraz”, zmień go na inny i od razu z powrotem. Stary język może też wrócić po naprawie, aktualizacji albo ponownej instalacji gry.
+faq.5 = Mojej gry nie ma na liście
+faq.5.text = Program znajduje tylko gry, które są zainstalowane przez EA app i zapisują swój język w Windows. Poczekaj do końca instalacji, potem zamknij program i otwórz go znowu.
+faq.6 = „Usługa EA w tle się nie zatrzymała”
+faq.6.text = Uruchom komputer ponownie i spróbuj jeszcze raz, zanim otworzysz EA app.
+faq.7 = Windows ostrzega mnie przed tym programem
+faq.7.text = Program nie ma podpisu cyfrowego, więc Windows nie wie, kto go zrobił. Używaj tylko kopii z oryginalnej strony i nie wyłączaj antywirusa. Jeśli to nie Twój komputer, najpierw zapytaj właściciela.
+
+# What's new, one line per version, points separated by \n
+news.2.6 = Program mówi w dziesięciu językach. Wybierz swój przy pierwszym uruchomieniu albo później w ustawieniach.\nProgram szuka nowych wersji i umie sam się zaktualizować. Możesz to sprawdzić w każdej chwili na nowej stronie „O programie”.\nNowy slajd na stronie „Na start” pokazuje, gdzie znaleźć projekt na GitHubie.\nPodwójne i szybkie kliknięcia już nie mylą programu.
+news.2.5 = Logo na stronie „Na start” układa się teraz samo, jak płyn: linia przelewa się w literę E.\nListy otwierają się teraz dokładnie pod swoim polem.\nElectronicTools ma otwarty kod. Pomysły możesz podsuwać na GitHubie (tarasenkofedor/electronictools).
+news.2.4 = Strona „Na start” pokazuje teraz, jak powstaje logo: jedna linia światła otwiera się w literę E.
+news.2.3 = Nowe logo: litera E, która działa jak pryzmat. Wpada białe światło, wychodzą trzy kolory.
+news.2.2 = Nowe logo: maska z trzema szczelinami w kształcie litery E.\nZnaczek „Teraz” pokazuje, jaki język ma gra.\nNie da się już zmienić języka na ten sam.\nPrzyciski „Wstecz” i „Dalej” pod krokami.
+news.2.1 = Nowe logo: skrzynka na narzędzia z błyskawicą.\nStrona „Na start”, na której możesz jeszcze raz obejrzeć wstęp.
+news.2.0 = Nowa nazwa: ElectronicTools. Oprócz zmiany języka mogą pojawić się kolejne narzędzia.\nKroki są teraz animowane.\nKrótki wstęp przy pierwszym uruchomieniu.\nFlagi obok języków.\nZnaczek „i” obok słowa „Język” wyjaśnia każdy status i podpowiada, jak dojść do „Gotowy”.\nPytania i odpowiedzi o zmianie języka oraz ta strona.\nPytanie przed zmianą języka wygląda po nowemu.
+news.1.1 = „Cofnij zmianę” dotyczy wybranej gry, więc gry już się nie mieszają.\nNowsze gry: program zauważa, gdy brakuje plików języka.\nProgram wyjaśnia błąd „not entitled”: Twoja kopia gry musi zawierać ten język.
+news.1.0 = Nowy wygląd: własne listy, okienka i pasek postępu.\nNa żywo widać, czy EA app albo gra są jeszcze otwarte.\nObrazki do każdego kroku.
+news.0.9 = Pierwsza wersja: zmienia język gry i umie to cofnąć.

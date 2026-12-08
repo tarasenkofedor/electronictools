@@ -14,4 +14,7 @@ Symptom first. Add one when a cause was not obvious.
   of headless Edge or Chrome with a fresh `--user-data-dir` counts as a failed sign-in, and ten in ten minutes lock the user out.
   Use `design-lab/sheet.ps1`: one fixed profile, one browser at a time, and it stops by itself if the counter rises.
 - **A hairline shows between two shapes that touch.** Antialiasing. Let one lie a little over the other, or draw one outline.
+- **An exe won't let itself be replaced.** Windows keeps the name of a running exe busy until the file has a second name. Make a hard link first, then move the new file over it.
+- **A browser opened by the app runs as administrator.** Everything an elevated app starts is elevated too. Use `Desktop.Open`.
+- **Capitals look wrong in Turkish or German.** Use `Words.Culture`; "GitHub" and "ß" need care (`MainWindow.Label`).
 - **The admin question can't be automated.** Tests and screenshots use `__COMPAT_LAYER=RunAsInvoker`, where changing a language isn't possible.

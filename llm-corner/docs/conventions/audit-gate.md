@@ -8,8 +8,8 @@ git diff --cached --name-only   # only files you meant to commit
 git grep -nIiE "c:\\\\users|@gmail|@outlook" -- ':!llm-corner/docs/conventions/audit-gate.md'   # must print nothing
 ```
 
-The tests run the engine on a fake registry key and a temp folder, then drive the real window with fake games. They need a
-signed-in desktop, no admin rights, and about a minute.
+The tests run the engine on a fake registry key and a temp folder, the updater against a fake GitHub on this PC, then
+drive the real window in all ten languages. They need a signed-in desktop, no admin rights, and about four minutes. Nothing goes online.
 
 ## Before handing over or releasing an exe
 

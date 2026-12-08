@@ -66,8 +66,8 @@ static class Art
             Width = 112, Height = 112, CornerRadius = new CornerRadius(24), Background = Res("Blue"), HorizontalAlignment = HorizontalAlignment.Left,
             Child = new TextBlock { Text = i.ToString(), FontSize = 64, FontWeight = FontWeights.ExtraBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
         });
-        t.Children.Add(Text(Content.Steps[i - 1][0], 68, FontWeights.ExtraBold, Brushes.White, 40));
-        t.Children.Add(Text(Content.Steps[i - 1][1], 32, FontWeights.Normal, Soft, 24));
+        t.Children.Add(Text(Words.Get("guide." + i), 68, FontWeights.ExtraBold, Brushes.White, 40));
+        t.Children.Add(Text(Words.Get("guide." + i + ".text"), 32, FontWeights.Normal, Soft, 24));
         left.Children.Add(t);
         g.Children.Add(left);
         scene.View.Margin = new Thickness(-70, 0, -40, 0);
@@ -97,8 +97,8 @@ static class Art
                 var scene = new Scene("Step" + i);
                 scene.Seek(scene.Still);
                 s.Children.Add(new Border { Height = 324, CornerRadius = new CornerRadius(18), Background = Res("Line"), Child = scene.View });
-                s.Children.Add(Text(i + ". " + Content.Steps[i - 1][0], 32, FontWeights.ExtraBold, Brushes.White, 18));
-                s.Children.Add(Text(Content.Steps[i - 1][1], 22, FontWeights.Normal, Soft, 6));
+                s.Children.Add(Text(i + ". " + Words.Get("guide." + i), 32, FontWeights.ExtraBold, Brushes.White, 18));
+                s.Children.Add(Text(Words.Get("guide." + i + ".text"), 22, FontWeights.Normal, Soft, 6));
                 line.Children.Add(s);
             }
             if (row.Length < 3)

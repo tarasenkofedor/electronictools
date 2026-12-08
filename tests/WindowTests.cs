@@ -71,27 +71,32 @@ static partial class Tests
             Dip.Replace("200", "400").Replace("</gameTitles>", string.Concat("en_GB es_ES es_MX de_DE it_IT pl_PL pt_BR cs_CZ zh_CN zh_TW ja_JP ko_KR ar_SA el_GR th_TH no_NO hr_HR".Split(' ')
                 .Select(c => "<gameTitle locale='" + c + "'>x</gameTitle>")) + "</gameTitles>"));
 
+        // The fake GitHub has nothing newer, until the update tests.
+        var old = Compile("return 0;");
+        cfg.Updates = UpdateSettings("window", old, "2.6.0.0");
+        github.Pages["latest/download/update.txt"] = FakeGitHub.Page(Sign("2.6", old));
         var engine = new Engine(cfg);
-        var main = new MainWindow(engine);
-        win = main.Win;
-        Wait(300);   // like the real program, the constructor runs without a synchronization context
-        SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
-        win.WindowStartupLocation = WindowStartupLocation.Manual;
-        win.Left = win.Top = -8000;
-        win.ShowActivated = win.ShowInTaskbar = false;
-        win.Show();
-        Wait(600);
+        var main = Open(engine);
 
-        // First start
+        // First start: the language comes first, and only the first click counts
+        Check("the first page asks for the language", Seen("Picker") && !Seen("Intro") && !Get<UIElement>("Body").IsEnabled && Get<ComboBox>("PickerBox").Items.Count == 10 && !Seen("PickerNext"));
+        Shot("picker");
+        OpenList(Get<ComboBox>("PickerBox"), "picker-list");
+        Get<ComboBox>("PickerBox").SelectedIndex = 3;
+        Check("the page changes to the chosen language and shows Next", Seen("PickerNext") && !Seen("PickerHint") && Words.Language == "pl_PL" && engine["Language"] == null);
+        Shot("picker-chosen");
+        Get<ComboBox>("PickerBox").SelectedIndex = 0;
+        for (var i = 0; i < 20; i++) Click("PickerNext");
+        Check("20 clicks on Next are one", engine["Language"] == "en_US" && Get<TextBlock>("IntroTitle").Text == Words.Get("intro.1") && WaitFor(() => !Seen("Picker")) && Get<UIElement>("Body").IsEnabled);
         Check("first start shows the intro over everything", Seen("Intro") && Seen("IntroSkip") && Grid.GetColumnSpan(Get<Grid>("Intro")) == 2);
         Shot("intro-1", 2800);
-        for (var i = 2; i <= 4; i++) { Click("IntroNext"); Shot("intro-" + i, i == 2 ? 2400 : 2600); }
+        for (var i = 2; i <= 5; i++) { Click("IntroNext"); Shot("intro-" + i, i == 2 ? 2400 : 2600); }
         Check("last slide says Start", System.Windows.Automation.AutomationProperties.GetName(Get<Button>("IntroNext")) == "Start");
         Click("IntroNext");
         var version = typeof(MainWindow).Assembly.GetCustomAttribute<AssemblyFileVersionAttribute>().Version;
-        Check("intro closes and is remembered", !Seen("Intro") && engine.SeenVersion != null);
-        Check("changelog matches the program version", version.StartsWith(engine.SeenVersion + ".", StringComparison.Ordinal));
-        Check("second start skips the intro", StartsWith(engine, engine.SeenVersion, false, false));
+        Check("intro closes and is remembered", !Seen("Intro") && engine["SeenVersion"] != null);
+        Check("changelog matches the program version", version.StartsWith(engine["SeenVersion"] + ".", StringComparison.Ordinal));
+        Check("second start skips the intro", StartsWith(engine, engine["SeenVersion"], false, false));
         Check("an update shows a dot on What's new", StartsWith(engine, "1.1", false, true));
 
         Check("our font is really used", UsesOnest());
@@ -129,7 +134,7 @@ static partial class Tests
         Check("greets in the chosen language", Get<TextBlock>("Hello").Text == "Hello" && Get<Button>("ApplyBtn").IsEnabled);
 
         // Game open, then EA app open, then both closed: the pop-up follows along by itself.
-        cfg.FindOpen = delegate { return new UserError("OldGame is still running. Save and quit the game first.", Problem.GameOpen); };
+        cfg.FindOpen = delegate { return new UserError("x", Problem.GameOpen) { What = "OldGame" }; };
         Click("ApplyBtn");
         Check("asks to close the game", WaitFor(() => Title == "Close your game first"));
         Shot("close-game", 1500);
@@ -209,7 +214,7 @@ static partial class Tests
         var first = ((Get<StackPanel>("Faq").Children[0] as Border).Child as StackPanel).Children;
         ((ToggleButton)first[0]).IsChecked = true;
         Wait(400);
-        Check("FAQ opens an answer", Seen("FaqView") && ((FrameworkElement)first[1]).ActualHeight > 60 && Get<StackPanel>("Faq").Children.Count == Content.LanguageFaq.Length);
+        Check("FAQ opens an answer", Seen("FaqView") && ((FrameworkElement)first[1]).ActualHeight > 60 && Get<StackPanel>("Faq").Children.Count == Content.LanguageFaq);
         Shot("faq");
         ((ToggleButton)first[0]).IsChecked = false;
         Wait(400);
@@ -222,14 +227,14 @@ static partial class Tests
         Wait(300);
         Check("Welcome plays the intro next to the menu", Seen("Intro") && !Seen("NewsPage") && Grid.GetColumn(Get<Grid>("Intro")) == 1 && !Seen("IntroSkip"));
         Shot("welcome", 2800);
-        Check("the slides turn by themselves", WaitLong(() => Get<TextBlock>("IntroTitle").Text == Content.Intro[1][1]));
+        Check("the slides turn by themselves", WaitLong(() => Get<TextBlock>("IntroTitle").Text == Words.Get("intro.2")));
         Click("IntroNext");
         Click("IntroSkip");
-        Check("Back goes back", Get<TextBlock>("IntroTitle").Text == Content.Intro[1][1]);
-        Click("IntroNext");
-        Click("IntroNext");
-        Click("IntroNext");
+        Check("Back goes back", Get<TextBlock>("IntroTitle").Text == Words.Get("intro.2"));
+        for (var i = 0; i < 4; i++) Click("IntroNext");
         Check("Start opens the language tool", Seen("LanguagePage") && !Seen("Intro") && Get<RadioButton>("NavLanguage").IsChecked == true);
+        TestSettingsAndUpdates(cfg, engine, main, old);
+        TestLanguages(engine);
         cfg.Software = Root + @"\Nothing";
         Choose("NavLanguage");
         Choose("TabSwitch");
@@ -242,14 +247,259 @@ static partial class Tests
         if (at >= 0) Art.Draw(args[at + 1], win);
     }
 
+    /// <summary>Opens the app like a real start, but off-screen. Pop-ups take answers at once.</summary>
+    static MainWindow Open(Engine engine)
+    {
+        SynchronizationContext.SetSynchronizationContext(null);   // like the real program, the constructor runs without one
+        var main = new MainWindow(engine) { CardPause = 0, OpenAsUser = opened.Add };
+        win = main.Win;
+        Wait(300);
+        SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
+        win.WindowStartupLocation = WindowStartupLocation.Manual;
+        win.Left = win.Top = -8000;
+        win.ShowActivated = win.ShowInTaskbar = false;
+        win.Show();
+        Wait(600);
+        return main;
+    }
+
+    static readonly List<string> opened = new List<string>();   // what the app wanted to open in the browser or Explorer
+
+    static void Toggle(string n) { var b = Get<CheckBox>(n); b.IsChecked = b.IsChecked != true; b.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent)); }
+
+    static void TestSettingsAndUpdates(Config cfg, Engine engine, MainWindow main, byte[] old)
+    {
+        var first = win;
+        byte[] exe = Compile("return a.Length == 1 && a[0] == \"--check\" ? 0 : 2; /* new */"), bad = Compile("return 1;");
+        Func<string> state = () => Get<TextBlock>("UpdateTitle").Text;
+        Action<Action<Stream>> answer = page => github.Pages["latest/download/update.txt"] = page;
+
+        // About, and clicking like mad
+        Choose("NavAbout");
+        Check("About knows the result of the search at the start", WaitFor(() => Seen("AboutPage")) && state() == "You have the newest version" && Get<TextBlock>("AboutVersion").Text == "Version 2.6" && github.Count > 0);
+        Shot("about");
+        answer(s => { Thread.Sleep(500); FakeGitHub.Page(Sign("2.6", old))(s); });
+        var before = github.Count;
+        WaitLong(() => Get<Button>("CheckBtn").IsEnabled);
+        for (var i = 0; i < 60; i++) { Click("CheckBtn"); if (i == 30) Wait(100); }
+        Check("the button shows that it is looking, and is off meanwhile", state() == "Looking for a new version" && !Get<Button>("CheckBtn").IsEnabled);
+        Shot("about-checking", 200);
+        WaitFor(() => state() == "You have the newest version");
+        for (var i = 0; i < 60; i++) Click("CheckBtn");
+        Wait(300);
+        Check("120 clicks are one request", github.Count == before + 1 && !Get<Button>("CheckBtn").IsEnabled);
+        for (var i = 0; i < 40; i++) Click("GitHubBtn");
+        Check("40 clicks open one page", opened.SequenceEqual(new[] { UpdateConfig.Project }));
+        main.OpenAsUser = delegate { throw new System.ComponentModel.Win32Exception(5); };
+        Wait(2100);
+        Click("GitHubBtn");
+        Check("shows the address if the browser can't be opened", WaitFor(() => Title == "The page didn't open") && Get<TextBlock>("CardText").Text.EndsWith("\n" + UpdateConfig.Project, StringComparison.Ordinal));
+        Shot("no-browser");
+        Click("NoBtn");
+        WaitFor(() => Title == "");
+        main.OpenAsUser = opened.Add;
+        Check("after ten seconds it can be clicked again", WaitLong(() => Get<Button>("CheckBtn").IsEnabled));
+
+        // Every message
+        main.CheckPause = TimeSpan.FromMilliseconds(50);
+        Action<string, Action<Stream>, string> says = (name, page, title) =>
+        {
+            answer(page);
+            WaitLong(() => Get<Button>("CheckBtn").IsEnabled);
+            Click("CheckBtn");
+            Check("About says it: " + title, WaitFor(() => state() == title));
+            Shot("about-" + name);
+        };
+        says("offline", s => { }, "No connection to GitHub");
+        says("trouble", FakeGitHub.Status(503), "GitHub has a problem");
+        says("insecure", FakeGitHub.Status(407), "No secure connection");
+        says("strange", FakeGitHub.Page("<html>Hotel Wi-Fi</html>"), "That wasn't the real update page");
+        Check("a strange answer is never offered", !Seen("UpdateBtn") && !Seen("UpdateDot"));
+        says("found", FakeGitHub.Page(Sign("2.7", exe)), "Version 2.7 is here");
+        Check("a new version gets a dot and a button, but no pop-up after a click", Seen("UpdateBtn") && Seen("UpdateDot") && Title == "");
+
+        // Settings
+        Choose("NavSettings");
+        Wait(300);
+        Check("Settings shows the language and the switch", Seen("SettingsPage") && Get<ComboBox>("AppLangBox").Items.Count == 10 && Get<CheckBox>("AutoCheck").IsChecked == true);
+        Shot("settings");
+        Toggle("AutoCheck");
+        before = github.Count;
+        Open(engine);
+        Check("with the switch off, the start asks nobody", github.Count == before && engine["AutoCheck"] == "no" && Get<CheckBox>("AutoCheck").IsChecked == false);
+        Toggle("AutoCheck");
+        win.Close();
+
+        // The offer at the start
+        main = Open(engine);
+        Check("the start offers the new version", WaitFor(() => Title == "Version 2.7 is here"));
+        Shot("offer");
+        main.CardPause = 100000;
+        Click("YesBtn");
+        Click("NoBtn");
+        Wait(100);
+        Check("a pop-up ignores clicks that came too early", Title == "Version 2.7 is here");
+        main.CardPause = 0;
+        Click("NoBtn");
+        Check("Later is remembered", WaitFor(() => Title == "") && engine["LaterVersion"] == "2.7" && Seen("UpdateDot"));
+        win.Close();
+        main = Open(engine);
+        Wait(500);
+        Check("and the next start doesn't ask again", Title == "" && Seen("UpdateDot"));
+
+        // Installing it
+        Func<bool> untouched = () => File.ReadAllBytes(cfg.Updates.Program).SequenceEqual(old) && Directory.GetFileSystemEntries(Path.GetDirectoryName(cfg.Updates.Program)).Length == 1;
+        Action<Action<Stream>> file = page => github.Pages["download/v2.7/ElectronicTools.exe"] = page;
+        Choose("NavAbout");
+        file(s => Thread.Sleep(3000));
+        before = github.Count;
+        for (var i = 0; i < 30; i++) Click("UpdateBtn");
+        Check("30 clicks are one download", WaitFor(() => Title == "Updating to version 2.7" && github.Count > before) && github.Count == before + 1);
+        Shot("update-progress", 300);
+        Click("NoBtn");
+        Check("it can be cancelled", WaitFor(() => Title == "") && untouched());
+        file(FakeGitHub.Page(exe, 500));
+        Click("UpdateBtn");
+        Check("a lost connection is explained, and nothing was changed", WaitFor(() => Title == "The update didn't work") && Get<TextBlock>("CardText").Text == Words.Get("install.offline") && untouched() && System.Windows.Automation.AutomationProperties.GetName(Get<Button>("YesBtn")) == "Try again");
+        Shot("update-error");
+        file(FakeGitHub.Status(500));
+        Click("YesBtn");
+        Check("trying again can fail again", WaitFor(() => github.Count == before + 3) && WaitFor(() => Title == "The update didn't work" && Get<TextBlock>("CardText").Text == Words.Get("update.trouble.text")) && untouched());
+        Click("NoBtn");
+        WaitFor(() => Title == "");
+        answer(FakeGitHub.Page(Sign("2.7", bad)));
+        main.CheckPause = TimeSpan.FromMilliseconds(50);
+        WaitLong(() => Get<Button>("CheckBtn").IsEnabled);
+        Click("CheckBtn");
+        WaitFor(() => state() == "Version 2.7 is here" && Seen("UpdateBtn"));
+        file(FakeGitHub.Page(bad));
+        opened.Clear();
+        Click("UpdateBtn");
+        Check("a version that doesn't run here isn't installed", WaitFor(() => Title == "The update didn't work") && untouched() && Get<TextBlock>("CardText").Text == Words.Get("install.start"));
+        Click("YesBtn");
+        Check("and the page is offered instead", WaitFor(() => Title == "") && opened.SequenceEqual(new[] { UpdateConfig.Project + "/releases/latest" }));
+        answer(FakeGitHub.Page(Sign("2.7", exe)));
+        WaitLong(() => Get<Button>("CheckBtn").IsEnabled);
+        Click("CheckBtn");
+        Wait(1000);
+        WaitFor(() => Seen("UpdateBtn"));
+        file(FakeGitHub.Page(exe));
+        opened.Clear();
+        Click("UpdateBtn");
+        Check("the update works", WaitFor(() => Title == "Version 2.7 is installed") && File.ReadAllBytes(cfg.Updates.Program).SequenceEqual(exe));
+        Shot("update-done");
+        Check("About knows it too", state() == "Version 2.7 is installed" && !Get<Button>("CheckBtn").IsEnabled && !Seen("UpdateBtn"));
+        Check("then the app closes and opens again by itself", WaitFor(() => !win.IsVisible) && opened.SequenceEqual(new[] { cfg.Updates.Program }) && engine["UpdatedTo"] == "2.7");
+
+        // The first start of the new version
+        answer(FakeGitHub.Page(Sign("2.6", old)));
+        engine["UpdatedTo"] = "2.6";
+        Open(engine);
+        Check("the new version says hello, and cleans up", WaitFor(() => Title == "You now have version 2.6") && WaitFor(() => Directory.GetFileSystemEntries(Path.GetDirectoryName(cfg.Updates.Program)).Length == 1));
+        Shot("updated");
+        Click("YesBtn");
+        Check("and shows what's new", WaitFor(() => Seen("NewsPage")) && engine["UpdatedTo"] == "");
+        win.Close();
+        win = first;
+    }
+
+    // ---------- the app's own languages ----------
+
+    static void TestTexts()
+    {
+        var english = Words.Load("en");
+        var releases = Content.ReadChangelog(new StreamReader(Path.Combine(root, "CHANGELOG.md")));
+        var versions = releases.Select(r => r.Version).ToArray();
+        Func<string, string> values = t => string.Join(" ", System.Text.RegularExpressions.Regex.Matches(t, @"\{[^}]*\}").Cast<System.Text.RegularExpressions.Match>().Select(m => m.Value).Distinct().OrderBy(v => v, StringComparer.Ordinal));
+        GlyphTypeface onest = new GlyphTypeface(new Uri(Path.GetFullPath(Path.Combine(root, @"src\fonts\Onest-Regular.ttf"))));
+        foreach (var l in Words.Languages)
+        {
+            var words = Words.Load(l.Substring(0, 2));
+            var wrong = english.Keys.Where(k => !words.ContainsKey(k) || words[k].Trim() == "" || values(words[k]) != values(english[k])).Concat(words.Keys.Where(k => !english.ContainsKey(k) && !versions.Contains(k.Replace("news.", "")))).ToList();
+            if (l != "en_US") wrong.AddRange(releases.Where(r => !words.ContainsKey("news." + r.Version) || words["news." + r.Version].Split('\n').Length != r.Changes.Count).Select(r => "news." + r.Version));
+            var letters = new string(string.Concat(words.Values.Select(t => t + t.ToUpper(new System.Globalization.CultureInfo(l.Replace('_', '-'))))).Distinct().Where(c => c >= ' ' && !onest.CharacterToGlyphMap.ContainsKey(c)).ToArray());
+            Check("texts are complete: " + l + (wrong.Count + letters.Length == 0 ? "" : "  " + string.Join(", ", wrong) + " " + letters), wrong.Count + letters.Length == 0);
+        }
+    }
+
+    /// <summary>Texts on the screen that don't fit: cut off, outside the window, or a button label that had to shrink a lot.</summary>
+    static List<string> TooLong()
+    {
+        var found = new List<string>();
+        var page = (FrameworkElement)win.Content;
+        Action<DependencyObject, bool> walk = null;
+        walk = (o, scrolls) =>
+        {
+            var e = o as UIElement;
+            if (e != null && !e.IsVisible) return;
+            var t = o as TextBlock;
+            if (t != null && t.Text != "" && t.ActualWidth > 0)
+            {
+                var free = new TextBlock { Text = t.Text, FontFamily = t.FontFamily, FontSize = t.FontSize, FontWeight = t.FontWeight, TextWrapping = t.TextWrapping, LineHeight = t.LineHeight, LineStackingStrategy = t.LineStackingStrategy };
+                free.Measure(new Size(t.TextWrapping == TextWrapping.NoWrap ? double.PositiveInfinity : t.ActualWidth + 0.5, double.PositiveInfinity));
+                var box = t.TransformToAncestor(page).TransformBounds(new Rect(t.RenderSize));
+                if (t.Name != "Hello" && (free.DesiredSize.Width > t.ActualWidth + 1.5 || free.DesiredSize.Height > t.ActualHeight + 1.5)) found.Add("cut off: " + t.Text);
+                else if (!scrolls && (box.Left < 0 || box.Top < 0 || box.Right > page.ActualWidth + 1 || box.Bottom > page.ActualHeight - 8)) found.Add("outside: " + t.Text);
+                else if (box.Height / t.ActualHeight < 0.75 && VisualTreeHelper.GetParent(t) is ContainerVisual) found.Add("tiny: " + t.Text);
+            }
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) walk(VisualTreeHelper.GetChild(o, i), scrolls || o is ScrollViewer || o is Canvas);
+        };
+        win.UpdateLayout();
+        walk(page, false);
+        return found;
+    }
+
+    static void TestLanguages(Engine engine)
+    {
+        var box = Get<ComboBox>("AppLangBox");
+        Choose("NavLanguage");
+        Choose("TabSwitch");
+        PickGame(Get<ComboBox>("GameBox"), "OldGame");
+        PickLang(Get<ComboBox>("LangBox"), "en_US");
+        foreach (var l in Words.Languages.Skip(1).Concat(Words.Languages.Take(1)))
+        {
+            var bad = new List<string>();
+            Action<string, int> look = (name, wait) =>
+            {
+                Wait(shots == null ? 350 : wait);
+                bad.AddRange(TooLong().Select(t => name + " " + t));
+                if (shots != null) Save((FrameworkElement)win.Content, Path.Combine(shots, "lang-" + l.Substring(0, 2) + "-" + name + ".png"));
+            };
+            Choose("NavSettings");
+            box.SelectedIndex = Array.IndexOf(Words.Languages, l);
+            Check("switches to " + l + " at once, and keeps the choices", engine["Language"] == l && Get<RadioButton>("NavAbout").Content != null && ((GameItem)Get<ComboBox>("GameBox").SelectedItem).Name == "OldGame"
+                && ((LangItem)Get<ComboBox>("LangBox").SelectedItem).Option.Code == "en_US" && Seen("SettingsPage") && (string)win.FindResource("t.nav.news") == Words.Load(l.Substring(0, 2))["nav.news"]);
+            look("settings", 400);
+            Choose("NavAbout");
+            look("about", 400);
+            Choose("NavNews");
+            look("news", 400);
+            Choose("NavWelcome");
+            for (var i = 1; i <= 5; i++) { look("welcome" + i, 2600); if (Get<TextBlock>("IntroText").ActualHeight > 50) bad.Add("welcome" + i + " more than two lines"); if (i < 5) Click("IntroNext"); }
+            Choose("NavLanguage");
+            look("switch", 400);
+            Click("ApplyBtn");
+            WaitFor(() => Title != "");
+            look("question", 500);
+            Click("NoBtn");
+            WaitFor(() => Title == "");
+            Choose("TabFaq");
+            look("faq", 400);
+            Choose("TabGuide");
+            Check("the guide starts with step 1: " + l, !Seen("PrevBtn"));
+            for (var i = 1; i <= 5; i++) { look("guide" + i, 2900); Click("NextBtn"); }
+            Check("everything fits: " + l + (bad.Count == 0 ? "" : "\n      " + string.Join("\n      ", bad.Distinct())), bad.Count == 0);
+        }
+    }
+
     static bool StartsWith(Engine engine, string seen, bool intro, bool dot)
     {
-        var before = engine.SeenVersion;
-        engine.SeenVersion = seen;
+        var before = engine["SeenVersion"];
+        engine["SeenVersion"] = seen;
         var w = new MainWindow(engine).Win;
         var ok = (((UIElement)w.FindName("Intro")).Visibility == Visibility.Visible) == intro && (((UIElement)w.FindName("NewsDot")).Visibility == Visibility.Visible) == dot;
         w.Close();
-        engine.SeenVersion = before;
+        engine["SeenVersion"] = before;
         return ok;
     }
 

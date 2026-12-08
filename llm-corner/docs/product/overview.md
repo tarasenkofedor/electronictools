@@ -10,7 +10,7 @@ box of small, safe tools for the annoying things around EA games, above all old 
 undoes it, and explains every step with animated pictures and an FAQ.
 
 **What it does not do:** download games or languages, get around licences or anti-cheat, change installed game files or saves, run in the
-background, go online, collect data.
+background, go online except for its own updates, collect data.
 
 **Where people talk to us:** GitHub issues, and Telegram https://t.me/business_nonstop.
 
