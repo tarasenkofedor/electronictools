@@ -5,8 +5,9 @@ One subject per file.
 | File | Subject |
 |---|---|
 | `mindset.md` | Operating mindset + the hard invariants every agent obeys |
-| `contracts.md` | Critical system contracts C1–CN |
-| `code.md` | Code style + the hard delivery/UI rules (end-to-end, responsive UI, smoothness, mockups, humanized copy, migrations, egress) |
+| `contracts.md` | Critical contracts, C1 to C10 |
+| `code.md` | Code style |
+| `design.md` | Look, logo, motion, words, and how to work on design |
 | `git.md` | Commit format, attribution, branch policy, safety rules |
 | `dev-flow.md` | The steps every change follows, gate-in to close-out |
 | `audit-gate.md` | Pre-commit quality gate script |

@@ -15,5 +15,6 @@ Your workspace is `llm-corner/agents/<you>/`. If you have none yet, follow `llm-
 2. **Gate before any work and before every commit:** `pwsh -File build.ps1 -Test`, all PASS. Before handing over an exe, also
    build it and open it once (`llm-corner/docs/conventions/audit-gate.md`).
 3. **Never commit personal data or secrets:** no names, emails, local paths, screenshots with private content, crash dumps.
-4. **Never work around a licence, ownership or anti-cheat check, and never change game files.**
+4. **Never work around a licence, ownership or anti-cheat check, and never change files in a game's
+   install folder.** A game's own settings file may be changed, with backup and undo.
 5. **Never look official.** No EA logo, no EA artwork as our own, always "unofficial" where people first see the name.

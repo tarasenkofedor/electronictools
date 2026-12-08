@@ -8,7 +8,8 @@ Code that breaks one of these is a defect even if it "works". Never renumber.
 - **C3.** Every change can be undone, per game. Undo never depends on another game's change (`Undo`, `LatestChange`).
 - **C4.** Undo doesn't copy the EA app's old install record back: it would not know games installed since. The record is deleted
   and the EA app rebuilds it.
-- **C5.** Only registry values that already exist are changed, only for the chosen game.
+- **C5.** Only settings that already exist are changed, only for the chosen game: `Locale` values in the registry today, a game's own
+  settings file for later tools. Every new tool follows C2, C3 and C7 too.
 - **C6.** The app never connects to the internet, and never starts a game or the EA app.
 - **C7.** The backup folder is only open to administrators, and a linked or foreign-owned folder is refused (`PrepareBackups`).
 - **C8.** One portable exe with no installer. It runs on Windows 10 and 11 with the .NET Framework that is already there.

@@ -17,7 +17,7 @@ Read in order (≈10 min; steps 5–7 are per-task):
 1. **This file** — you're here.
 2. `docs/conventions/mindset.md` — operating standards + **hard
    invariants** (the absolute never-do rules).
-3. `docs/conventions/contracts.md` — system contracts C1–CN.
+3. `docs/conventions/contracts.md` — contracts C1 to C10.
 4. `history/handoffs/INDEX.md` — read the TOP entry (latest session
    state), then open that handoff file.
 5. `active/plans/` + `active/backlog.md` — what's in flight + known-open.
@@ -51,7 +51,7 @@ your corner `agents/<you>/README.md`.
 | Where a new doc/file belongs | `docs/conventions/docs-style.md` |
 | Security posture | `docs/security/baseline.md` |
 | WHY a past choice was made / changing a contract | `decisions/INDEX.md` |
-| **What was done to a host or service, and past failures** | `history/incidents/INDEX.md` ("By system element"), before changing an element listed there |
+| **Past failures and how they were found** | `history/incidents/INDEX.md` ("By system element"), before changing an element listed there |
 | **Risky change: plan score and code review gates** | `protocols/reviews.md` |
 | "Use subagents" — parallelizing work | `protocols/subagents.md` |
 | Messaging another agent / cross-repo | `protocols/messaging.md` |
@@ -71,7 +71,7 @@ docs/        evergreen truth — current state only, one topic per file
 protocols/   how agents coordinate (roles, subagents, reviews, messaging,
              audits, lifecycle, new-agent)
 decisions/   DEC-NNN ADRs — append-only WHY log
-templates/   blank artifacts (plan, handoff, decision, incident, tasks,
+templates/   blank artifacts (plan, handoff, decision, incident,
              briefs, audit request)
 active/      shared in-flight work: plans/ (≤2), backlog.md
 history/     append-only archive — never boot-read (history/README.md)

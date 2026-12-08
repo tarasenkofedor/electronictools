@@ -31,6 +31,7 @@ doubt, slow down and verify.
 2. **Gate with `pwsh -File build.ps1 -Test` before starting and before every commit** (`audit-gate.md`).
 3. **Never commit personal data or secrets.** No names, emails, local paths, crash dumps, backups from a real PC. Look at every
    screenshot before adding it. Commit with a GitHub noreply address.
-4. **Never work around a licence, ownership or anti-cheat check, and never change game files** (DEC-003). If a game refuses a
+4. **Never work around a licence, ownership or anti-cheat check, and never change files in a game's install folder** (DEC-003).
+   A game's own settings file in the user's profile may be changed, with backup and undo. If a game refuses a
    language because the copy doesn't include it, the answer is undo, EA support or another copy.
 5. **Never look official** (DEC-004). Own name, own logo, own font. "Unofficial" wherever people first meet the app.

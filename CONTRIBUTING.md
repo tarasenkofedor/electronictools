@@ -15,7 +15,7 @@ Thanks for helping! You don't have to write code: ideas and test reports are jus
 ## What we won't add
 
 - anything that gets around a licence, ownership or anti-cheat check
-- changes to game files, or cheats
+- changes to files in a game's install folder, or cheats
 - downloads of games or languages
 - anything that looks like an official EA product
 

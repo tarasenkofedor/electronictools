@@ -25,7 +25,7 @@ lands.
 
 - **Risky change?** The plan needs a 9.5 from an independent reviewer
   first (`../../protocols/reviews.md`).
-- **Visible change?** Mockup first (`code.md`, Frontend). Build after
+- **Visible change?** Mockup first (`design.md`). Build after
   he picks.
 
 ## 3. Implement
@@ -39,10 +39,10 @@ lands.
 
 - Audit gate after every commit (not just at the end).
 - For UI / runtime behaviour: exercise the REAL click-path end-to-end,
-  including the side effect (the record changes state, the message
-  actually goes out). Build passing is NECESSARY but not SUFFICIENT —
+  including the side effect (the game really starts in
+  the new language). Build passing is NECESSARY but not SUFFICIENT —
   never report a feature done while it's built-but-unwired
-  (`code.md`, Deliverables).
+  (`mindset.md`).
 - For a bug: reproduce it first, then show it gone with the same
   check, before and after.
 

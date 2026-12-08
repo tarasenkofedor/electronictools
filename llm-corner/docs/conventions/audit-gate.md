@@ -16,7 +16,7 @@ signed-in desktop, no admin rights, and about a minute.
 1. `pwsh -File build.ps1`
 2. Open `dist/ElectronicTools.exe` itself. Without the admin question:
    `$env:__COMPAT_LAYER = 'RunAsInvoker'; Start-Process dist/ElectronicTools.exe` (it can look, but not change anything).
-3. After a change to `Engine.cs`: one real language change and one undo, with admin rights, by the operator.
+3. After a change to `Engine.cs` or any code that changes something on the PC: one real change and one undo, with admin rights, by the operator.
 4. If the window, steps or logo changed: `pwsh -File build.ps1 -Test -Art` (needs ffmpeg) and look at the pictures.
 
 If the build says the exe is in use, the operator has it open: don't close it for them.

@@ -19,7 +19,7 @@ FORBIDDEN: everything else. If the task seems to require touching a
 non-owned file, STOP and report the needed change instead.
 
 CONVENTIONS:
-- llm-corner/docs/conventions/code.md (<+ Frontend section for UI work>)
+- llm-corner/docs/conventions/code.md (<+ design.md for UI work>)
 - <relevant architecture doc / gotchas.md entries>
 
 VERIFY: `pwsh -File build.ps1 -Test` <+ specific tests/render checks>.

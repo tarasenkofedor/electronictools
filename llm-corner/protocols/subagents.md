@@ -47,8 +47,8 @@ A subagent has NO conversation context. Every brief includes
 - **Exact files** to create/modify with paths (+ line numbers when
   known). Never delegate "find the right place".
 - **OWNED / READ-ONLY / FORBIDDEN** lists.
-- **Conventions pointers**: `../docs/conventions/code.md` (+ the
-  Frontend section for UI work), relevant architecture doc, relevant
+- **Conventions pointers**: `../docs/conventions/code.md` (+ `design.md`
+  for UI work), relevant architecture doc, relevant
   `../docs/reference/gotchas.md` entries.
 - **Agent type**: write/edit → `general-purpose`; read-only research →
   `Explore`; design exploration → `Plan`.
@@ -58,7 +58,7 @@ A subagent has NO conversation context. Every brief includes
   shared-file requests, suggested changelog line). For feature work,
   require the subagent to TRACE + PROVE the real flow end-to-end —
   gating the build alone does not prove the feature is wired
-  (`../docs/conventions/code.md`, Deliverables) — and re-verify its
+  (`../docs/conventions/mindset.md`) — and re-verify its
   claims yourself.
 
 Dispatch independent subagents **in parallel** (single message,
