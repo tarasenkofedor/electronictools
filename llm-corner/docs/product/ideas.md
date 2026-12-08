@@ -9,7 +9,6 @@ Not promises. Each one needs a look at real games first, an undo, and its own FA
 | **Save backup** | Copy and restore save folders, especially before reinstalling. |
 | **Game doctor** | One page that checks the usual trouble: missing runtimes, wrong drive, old overlays, leftover launchers. Reads only. |
 | **Skip intro videos** | Only with the game's own launch options or settings. |
-| **More languages for the app itself** | The app is English only. Start with the languages of the people who ask. |
-| **Community game list** | Which games switch well, filled from GitHub issues. Shipped inside the app; the app stays offline. |
+| **Community game list** | Which games switch well, filled from GitHub issues. Shipped inside the app, so it goes online only for updates (C6). |
 
 People suggest ideas on GitHub (issue template "Idea") and Telegram.

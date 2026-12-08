@@ -4,6 +4,7 @@ Thanks for helping! You don't have to write code: ideas and test reports are jus
 
 - **Tried a game?** Open a "Game report" issue, also if it didn't work.
 - **Have an idea?** Open an "Idea" issue or write on [Telegram](https://t.me/business_nonstop).
+- **Found a wrong word in your language?** Every text is in [`src/text`](src/text). Fix it there or open an issue.
 - **Found a bug?** Open a "Bug" issue. Please don't post the EA app's logs: they can contain your account details.
 
 ## Code

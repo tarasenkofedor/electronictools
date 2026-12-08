@@ -7,7 +7,7 @@ box of small, safe tools for the annoying things around EA games, above all old 
 **Who it is for:** players in any country, many of them kids. No technical knowledge needed.
 
 **What it does today:** finds installed EA games, shows which languages are ready, switches a game's language with a backup,
-undoes it, and explains every step with animated pictures and an FAQ.
+undoes it, and explains every step with animated pictures and an FAQ. It speaks ten languages and updates itself.
 
 **What it does not do:** download games or languages, get around licences or anti-cheat, change installed game files or saves, run in the
 background, go online except for its own updates, collect data.

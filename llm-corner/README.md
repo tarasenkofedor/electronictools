@@ -17,7 +17,7 @@ Read in order (≈10 min; steps 5–7 are per-task):
 1. **This file** — you're here.
 2. `docs/conventions/mindset.md` — operating standards + **hard
    invariants** (the absolute never-do rules).
-3. `docs/conventions/contracts.md` — contracts C1 to C10.
+3. `docs/conventions/contracts.md` — contracts C1 to C12.
 4. `history/handoffs/INDEX.md` — read the TOP entry (latest session
    state), then open that handoff file.
 5. `active/plans/` + `active/backlog.md` — what's in flight + known-open.

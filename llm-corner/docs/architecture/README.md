@@ -1,7 +1,8 @@
 # Architecture
 
 ```
-Window.xaml + MainWindow.cs   the window, pages, pop-ups        Content.cs   texts, FAQ, languages
+Window.xaml + MainWindow.cs   the window, pages, pop-ups        Content.cs   slides, flags, changelog
+Words.cs + text/*.txt          every text, ten languages           Updater.cs, Desktop.cs   updates; opening pages without admin rights
         |                                                       Scenes.xaml + Scenes.cs   animated pictures
         v                                                       Prism.cs     the moving logo
 Engine.cs   find games -> read languages -> back up -> change -> undo
