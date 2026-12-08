@@ -1,0 +1,17 @@
+name: Game report
+description: You tried to change a game's language. Did it work?
+title: "[Game] "
+body:
+  - type: input
+    attributes: { label: Game }
+    validations: { required: true }
+  - type: input
+    attributes: { label: From which language to which?, placeholder: Russian to English }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: Result, options: [It works, The game refuses the language, The EA app wants to download, Nothing changed, Something else] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Windows and app version, placeholder: "Windows 11, ElectronicTools 2.5" }
+  - type: textarea
+    attributes: { label: Anything else?, description: "Please don't post EA app logs. They can contain your account details." }

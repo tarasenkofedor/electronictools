@@ -1,0 +1,5 @@
+dist/
+design-lab/
+.claude/
+*.dmp
+*.log

@@ -1,0 +1,10 @@
+name: Bug
+description: The app does something wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened?, description: "What did you click, what did you expect? A screenshot helps. Please don't post EA app logs." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Windows and app version, placeholder: "Windows 11, ElectronicTools 2.5" }
+    validations: { required: true }
